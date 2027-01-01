@@ -387,16 +387,20 @@
 
       const sendWaFor = (w, delta, note) => {
         const y = new Date().getFullYear();
+        const cleanNote = note && !/oice/i.test(note) ? ` (${note})` : '';
         const msg = [
           `Hello ${w.name}!`,
+          '',
+          `Thank you for shopping at *Ritu Textiles, Jaipur*.`,
           delta >= 0
-            ? `Thank you for shopping at *Ritu Textiles, Jaipur*! Your wallet was updated by *+${delta.toLocaleString('en-IN')} pts (₹${delta.toLocaleString('en-IN')})*${note ? ` (${note})` : ''}.`
-            : `Your *Ritu Textiles* wallet was updated by *${delta.toLocaleString('en-IN')} pts*${note ? ` (${note})` : ''}.`,
-          `• Balance: *${Number(w.points || 0).toLocaleString('en-IN')} pts (₹${Number(w.points || 0).toLocaleString('en-IN')} value)*`,
-          `• Level: *${getTier(w.points).name}* (${getTier(w.points).rate} pt/₹100)`,
+            ? `• Points Added: *+${delta.toLocaleString('en-IN')} pts*${cleanNote}`
+            : `• Points Updated: *${delta.toLocaleString('en-IN')} pts*${cleanNote}`,
+          `• Current Balance: *${Number(w.points || 0).toLocaleString('en-IN')} pts*`,
+          `• Level: *${getTier(w.points).name}*`,
           `• Valid Until: *31 Dec ${y}*`,
-          `• Referral Code: *${w.code}* (+50 pts to you per new customer; no further discount)`,
-          `Open Wallet: https://ritutextiles.in/wallet/`
+          `• Referral Code: *${w.code}* (share with new customers for +50 pts)`,
+          '',
+          `View Rewards & Bills: https://ritutextiles.in/wallet/`
         ].join('\n');
         window.open(`https://wa.me/91${w.phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       };
