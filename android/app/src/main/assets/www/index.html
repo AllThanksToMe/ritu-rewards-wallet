@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#5b1d33" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Rewards &amp; Referral Wallet — Ritu Textiles, Jaipur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f3eb;
+      --card: #ffffff;
+      --subtle: #f1e8da;
+      --line: #e2d3bc;
+      --ink: #24161c;
+      --muted: #6c5a52;
+      --brand: #5b1d33;
+      --brand-2: #7a2645;
+      --gold: #b88a44;
+      --gold-soft: #f6ebd4;
+      --ok: #15803d;
+    }
+    html.dark {
+      --bg: #0f131c;
+      --card: #161c28;
+      --subtle: #1d2535;
+      --line: #2a3448;
+      --ink: #f4f6fa;
+      --muted: #9aa6ba;
+      --brand: #d4af37;
+      --brand-2: #b89228;
+      --gold: #e5c17b;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--card);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #5b1d33, #8c2d50);
+      color: #f4d87a;
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .brand-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.1;
+    }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; }
+    .icon-btn {
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px; display: grid; gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 24px rgba(36, 22, 28, 0.06);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #5b1d33 0%, #3a1220 100%);
+      color: #fff;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    html.dark .hero-card {
+      background: linear-gradient(135deg, #1d2638 0%, #111622 100%);
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+    .eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f4d87a;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
+    .pts-big {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.05;
+      margin: 6px 0 2px;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+    }
+    .pts-sub { font-size: 13px; color: rgba(255, 255, 255, 0.8); }
+    .tier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid rgba(244, 216, 122, 0.55);
+      color: #fde68a;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .prog-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #d4af37, #fde68a);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .prog-label { font-size: 11.5px; color: rgba(255, 255, 255, 0.78); margin-top: 6px; }
+    .field {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--subtle);
+      color: var(--ink);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: #5b1d33;
+      color: #fff;
+    }
+    html.dark .btn-primary {
+      background: #d4af37;
+      color: #0b0e14;
+    }
+    .btn-ghost {
+      background: var(--subtle);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .btn-wa {
+      background: #15803d;
+      color: #fff;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ref-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--gold-soft);
+      border: 1px dashed var(--gold);
+      border-radius: 11px;
+      padding: 11px 13px;
+      margin: 10px 0;
+    }
+    .ref-code {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .perk-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .perk-row:last-child { border-bottom: none; }
+    .perk-title { font-size: 13.5px; font-weight: 700; }
+    .perk-desc { font-size: 11.5px; color: var(--muted); }
+    .perk-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--subtle);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .perk-btn:not(:disabled):hover { border-color: var(--gold); }
+    .perk-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .tx-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .tx-row:last-child { border-bottom: none; }
+    .tx-plus { color: var(--ok); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .tx-minus { color: #dc2626; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+    .lbl { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+    .stack { display: grid; gap: 10px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../">
+      <div class="brand-mark">RT</div>
+      <div>
+        <div class="brand-title">Ritu Textiles</div>
+        <div class="brand-sub">REWARDS &amp; REFERRAL WALLET</div>
+      </div>
+    </a>
+    <button type="button" class="icon-btn" id="themeBtn">Dark</button>
+  </header>
+
+  <main class="wrap">
+    <!-- Login Card -->
+    <section class="card stack" id="loginCard">
+      <div>
+        <div class="eyebrow" style="color:var(--gold)">Jaipur Heritage Club</div>
+        <h1 style="font-size:24px; margin-top:4px;">Your Loyalty Wallet</h1>
+        <p class="muted" style="margin-top:6px;">
+          Earn points on every cotton bedsheet, diwan set &amp; Jaipuri razai order. Share your code with friends so you both earn bonus rewards.
+        </p>
+      </div>
+      <form id="loginForm" class="stack">
+        <div>
+          <label class="lbl" for="phoneInput">10-digit WhatsApp / Mobile Number</label>
+          <input id="phoneInput" class="field" type="tel" maxlength="10" pattern="[0-9]{10}" placeholder="e.g. 9876543210" required />
+        </div>
+        <div>
+          <label class="lbl" for="nameInput">Your Name</label>
+          <input id="nameInput" class="field" type="text" maxlength="40" placeholder="e.g. Meera Sharma" required />
+        </div>
+        <div>
+          <label class="lbl" for="refByInput">Friend's Referral Code (optional)</label>
+          <input id="refByInput" class="field" type="text" maxlength="14" placeholder="e.g. RITU-4829" />
+        </div>
+        <button type="submit" class="btn btn-primary">Open My Wallet (+100 Welcome Pts)</button>
+      </form>
+      <p class="muted" style="font-size:11.5px; text-align:center;">No password needed. Points are redeemable on WhatsApp orders with Ritu Textiles, Jaipur.</p>
+    </section>
+
+    <!-- Active Wallet View -->
+    <div id="walletView" class="stack hidden">
+      <section class="card hero-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div>
+            <div class="eyebrow">Welcome Back</div>
+            <div id="wName" style="font-family:'Playfair Display',Georgia,serif; font-size:21px; font-weight:700; margin-top:2px;">Member</div>
+          </div>
+          <button type="button" id="logoutBtn" class="icon-btn" style="background:rgba(255,255,255,0.14); border-color:rgba(255,255,255,0.28); color:#fff;">Switch</button>
+        </div>
+        <div class="pts-big" id="wPoints">0</div>
+        <div class="pts-sub">Reward Points (= <strong id="wValue">₹0</strong> value)</div>
+        <div class="tier-pill" id="wTier">◆ Silver Member</div>
+        <div class="prog-track"><div class="prog-fill" id="wProgFill" style="width:0%"></div></div>
+        <div class="prog-label" id="wProgLabel">500 pts to Gold Member</div>
+      </section>
+
+      <!-- Refer a Friend -->
+      <section class="card stack">
+        <div>
+          <h2 style="font-size:19px;">Refer &amp; Earn ₹150 Each</h2>
+          <p class="muted" style="margin-top:3px;">Share your unique code. When a friend joins and orders, you <strong>both earn 150 points</strong>.</p>
+        </div>
+        <div class="ref-box">
+          <span class="ref-code" id="wRefCode">RITU-0000</span>
+          <button type="button" class="perk-btn" id="copyRefBtn">Copy Code</button>
+        </div>
+        <div class="grid-2">
+          <button type="button" class="btn btn-wa" id="shareWaBtn">Share on WhatsApp</button>
+          <button type="button" class="btn btn-ghost" id="claimRefBtn">Add Friend Order</button>
+        </div>
+      </section>
+
+      <!-- Redeem Rewards -->
+      <section class="card">
+        <h2 style="font-size:19px; margin-bottom:6px;">Redeem Rewards</h2>
+        <p class="muted" style="margin-bottom:8px;">Tap Redeem to generate a voucher and send it straight to our Jaipur showroom on WhatsApp.</p>
+        <div id="perksList"></div>
+      </section>
+
+      <!-- Points History -->
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <h2 style="font-size:19px;">Wallet History</h2>
+          <span class="muted" id="wPhoneLabel" style="font-size:11.5px;"></span>
+        </div>
+        <div id="txList"></div>
+      </section>
+    </div>
+    <p class="muted" style="text-align:center; font-size:11.5px;">
+      Ritu Textiles · A-4, Shastri Nagar Road, Shastri Nagar, Jaipur &nbsp;·&nbsp;
+      <a href="./admin/" style="color:var(--gold); text-decoration:none; font-weight:700;">Staff Admin</a>
+    </p>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const WA_NUMBER = '916350431733';
+      const STORE_KEY = 'ritu_loyalty_wallets_v1';
+      const ACTIVE_KEY = 'ritu_loyalty_active_phone';
+      const PERKS = [
+        { id: 'off100', cost: 100, title: '₹100 Off Voucher', desc: 'Min. order ₹1,200 · Pure Cotton Bedsheets' },
+        { id: 'off250', cost: 250, title: '₹250 Off Voucher', desc: 'Min. order ₹2,500 · Any size or Diwan set' },
+        { id: 'ship', cost: 150, title: 'Free Pan-India Shipping', desc: 'Valid on your next retail parcel order' },
+        { id: 'razai', cost: 500, title: '₹500 Off Jaipuri Razai', desc: 'Valid on any winter cotton quilt' }
+      ];
+
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function loadAll() {
+        try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; }
+        catch { return {}; }
+      }
+      function saveAll(all) {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(all)); } catch {}
+      }
+      function genCode(phone) {
+        return 'RITU-' + phone.slice(-4);
+      }
+      function today() {
+        return new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+      function tierInfo(pts) {
+        if (pts >= 1500) return { name: 'Jaipur Royal', pct: 100, next: 'Top tier unlocked!' };
+        if (pts >= 500) return { name: 'Gold Member', pct: Math.min(100, Math.round(((pts - 500) / 1000) * 100)), next: `${1500 - pts} pts to Jaipur Royal` };
+        return { name: 'Silver Member', pct: Math.min(100, Math.round((pts / 500) * 100)), next: `${500 - pts} pts to Gold Member` };
+      }
+
+      function renderWallet(phone) {
+        const all = loadAll();
+        const w = all[phone];
+        if (!w) {
+          document.getElementById('loginCard').classList.remove('hidden');
+          document.getElementById('walletView').classList.add('hidden');
+          return;
+        }
+        document.getElementById('loginCard').classList.add('hidden');
+        document.getElementById('walletView').classList.remove('hidden');
+
+        document.getElementById('wName').textContent = w.name;
+        document.getElementById('wPoints').textContent = w.points.toLocaleString('en-IN');
+        document.getElementById('wValue').textContent = '₹' + w.points.toLocaleString('en-IN');
+        document.getElementById('wRefCode').textContent = w.code;
+        document.getElementById('wPhoneLabel').textContent = '+91 ' + phone;
+
+        const ti = tierInfo(w.points);
+        document.getElementById('wTier').textContent = '◆ ' + ti.name;
+        document.getElementById('wProgFill').style.width = ti.pct + '%';
+        document.getElementById('wProgLabel').textContent = ti.next;
+
+        document.getElementById('perksList').innerHTML = PERKS.map(p => `
+          <div class="perk-row">
+            <div>
+              <div class="perk-title">${p.title}</div>
+              <div class="perk-desc">${p.desc}</div>
+            </div>
+            <button type="button" class="perk-btn" data-perk="${p.id}" ${w.points < p.cost ? 'disabled' : ''}>${p.cost} pts</button>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('[data-perk]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const perk = PERKS.find(x => x.id === btn.dataset.perk);
+            if (!perk || w.points < perk.cost) return;
+            const vCode = 'RW-' + perk.cost + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+            w.points -= perk.cost;
+            w.tx.unshift({ title: `Redeemed: ${perk.title} (${vCode})`, delta: -perk.cost, date: today() });
+            saveAll(all);
+            renderWallet(phone);
+            const msg = `Hi Ritu Textiles! I'd like to redeem my loyalty voucher:\n• Member: ${w.name} (+91 ${phone})\n• Voucher: ${vCode} (${perk.title})`;
+            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+            toast('Voucher ' + vCode + ' created!');
+          });
+        });
+
+        document.getElementById('txList').innerHTML = (w.tx || []).map(t => `
+          <div class="tx-row">
+            <div>
+              <div style="font-weight:600;">${t.title}</div>
+              <div class="muted" style="font-size:11px;">${t.date}</div>
+            </div>
+            <div class="${t.delta >= 0 ? 'tx-plus' : 'tx-minus'}">${t.delta >= 0 ? '+' : ''}${t.delta} pts</div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('loginForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const phone = document.getElementById('phoneInput').value.replace(/\D/g, '').slice(-10);
+        const name = document.getElementById('nameInput').value.trim();
+        const refBy = document.getElementById('refByInput').value.trim().toUpperCase();
+        if (phone.length !== 10 || !name) { toast('Enter a valid 10-digit number and name.'); return; }
+        const all = loadAll();
+        if (!all[phone]) {
+          const tx = [{ title: 'Welcome Bonus — Heritage Club', delta: 100, date: today() }];
+          let pts = 100;
+          if (refBy && refBy !== genCode(phone)) {
+            pts += 150;
+            tx.unshift({ title: `Referral Bonus (used ${refBy})`, delta: 150, date: today() });
+          }
+          all[phone] = { name, phone, code: genCode(phone), points: pts, referredBy: refBy || '', tx };
+          saveAll(all);
+          toast('Wallet created! +100 Welcome Pts added.');
+        } else {
+          all[phone].name = name;
+          saveAll(all);
+          toast('Welcome back, ' + name + '!');
+        }
+        localStorage.setItem(ACTIVE_KEY, phone);
+        renderWallet(phone);
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem(ACTIVE_KEY);
+        renderWallet('');
+      });
+
+      document.getElementById('copyRefBtn').addEventListener('click', () => {
+        const code = document.getElementById('wRefCode').textContent;
+        navigator.clipboard?.writeText(code).catch(() => {});
+        toast('Copied ' + code + '!');
+      });
+
+      document.getElementById('shareWaBtn').addEventListener('click', () => {
+        const phone = localStorage.getItem(ACTIVE_KEY) || '';
+        const w = loadAll()[phone];
+        if (!w) return;
+        const link = location.origin + location.pathname + '?ref=' + encodeURIComponent(w.code);
+        const msg = `Shop pure Jaipur cotton bedsheets & razais at Ritu Textiles!\nUse my referral code *${w.code}* and we both get *₹150 in reward points*!\n${link}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      });
+
+      document.getElementById('claimRefBtn').addEventListener('click', () => {
+        const phone = localStorage.getItem(ACTIVE_KEY) || '';
+        const all = loadAll();
+        const w = all[phone];
+        if (!w) return;
+        const msg = `Hi Ritu Textiles! Please credit referral points for my friend's order.\n• My Name: ${w.name} (+91 ${phone})\n• My Referral Code: ${w.code}`;
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      });
+
+      // Theme toggle
+      const themeBtn = document.getElementById('themeBtn');
+      const applyTheme = (dark) => {
+        document.documentElement.classList.toggle('dark', dark);
+        themeBtn.textContent = dark ? 'Light' : 'Dark';
+        localStorage.setItem('rt_wallet_dark', dark ? '1' : '0');
+      };
+      applyTheme(localStorage.getItem('rt_wallet_dark') === '1');
+      themeBtn.addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
+
+      // Auto-fill referral code from ?ref=RITU-XXXX URL param
+      try {
+        const refParam = new URLSearchParams(location.search).get('ref');
+        if (refParam) document.getElementById('refByInput').value = refParam.toUpperCase().slice(0, 14);
+      } catch {}
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {}));
+      }
+
+      const active = localStorage.getItem(ACTIVE_KEY) || '';
+      if (active) renderWallet(active);
+    })();
+  </script>
+</body>
+</html>

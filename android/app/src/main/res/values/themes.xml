@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.RituRewards" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/rr_bg</item>
+        <item name="android:statusBarColor">@color/rr_brand</item>
+        <item name="android:navigationBarColor">@color/rr_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">@color/rr_brand</item>
+        <item name="colorPrimaryDark">@color/rr_brand</item>
+        <item name="colorAccent">@color/rr_gold</item>
+    </style>
+</resources>

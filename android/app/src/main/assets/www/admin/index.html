@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f131c" />
+  <title>Staff Points Admin — Ritu Textiles Rewards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131823;
+      --subtle: #1b2232;
+      --line: #283247;
+      --ink: #f4f6fa;
+      --muted: #94a3b8;
+      --gold: #d4af37;
+      --ok: #34d399;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 800; color: #fff; text-decoration: none; }
+    .brand span { color: var(--gold); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-left: 8px; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 20px 16px; display: grid; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+    .stat-val { font-size: 28px; font-weight: 800; margin-top: 4px; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--subtle);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .btn {
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: none;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn-gold { background: var(--gold); color: #0b0e14; }
+    .btn-ghost { background: var(--subtle); color: var(--ink); border: 1px solid var(--line); }
+    .btn-danger { background: rgba(248,113,113,0.14); color: var(--bad); border: 1px solid rgba(248,113,113,0.35); }
+    .row-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; align-items: end; }
+    label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(212,175,55,0.14); color: #fde68a; border: 1px solid rgba(212,175,55,0.35); }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #1e293b; color: #fff; border: 1px solid var(--gold);
+      padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+    .pin-box { max-width: 340px; margin: 72px auto; text-align: center; display: grid; gap: 12px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../">Ritu Textiles <span>Rewards Admin</span></a>
+    <div class="actions">
+      <a href="../" class="btn btn-ghost" style="text-decoration:none">Customer Wallet</a>
+      <button type="button" id="lockBtn" class="btn btn-ghost hidden">Lock</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card pin-box" id="pinGate">
+      <h2 style="font-family:'Playfair Display',Georgia,serif; font-size:24px;">Staff PIN Login</h2>
+      <p style="font-size:12.5px; color:var(--muted);">Enter your showroom PIN to credit bill points or redeem customer vouchers. Default PIN: <strong>1234</strong></p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Enter PIN" class="field" style="text-align:center; font-size:18px; letter-spacing:0.2em;" />
+      <button type="button" id="unlockBtn" class="btn btn-gold">Unlock Admin</button>
+    </section>
+
+    <div id="adminApp" class="hidden" style="display:grid; gap:16px;">
+      <section class="stats">
+        <div class="card"><div class="stat-label">Total Members</div><div class="stat-val" id="stMembers">0</div></div>
+        <div class="card"><div class="stat-label">Active Points Balance</div><div class="stat-val" id="stBalance">0</div></div>
+        <div class="card"><div class="stat-label">Total Points Issued</div><div class="stat-val" id="stIssued">0</div></div>
+        <div class="card"><div class="stat-label">Total Redeemed</div><div class="stat-val" id="stRedeemed">0</div></div>
+      </section>
+
+      <section class="card" style="display:grid; gap:12px;">
+        <h3 style="font-family:'Playfair Display',Georgia,serif; font-size:20px;">Credit Points from Bill / Manual Adjust</h3>
+        <div class="row-grid">
+          <div>
+            <label for="mPhone">Customer 10-digit Phone</label>
+            <input id="mPhone" class="field" maxlength="10" placeholder="9876543210" />
+          </div>
+          <div>
+            <label for="mName">Name (if new member)</label>
+            <input id="mName" class="field" maxlength="40" placeholder="Meera Sharma" />
+          </div>
+          <div>
+            <label for="mBill">Bill Amount (₹) — 5 pts / ₹100</label>
+            <input id="mBill" type="number" min="0" class="field" placeholder="e.g. 2400" />
+          </div>
+          <div>
+            <label for="mManual">Or Manual Pts (+ / -)</label>
+            <input id="mManual" type="number" class="field" placeholder="e.g. 150 or -100" />
+          </div>
+        </div>
+        <div class="row-grid">
+          <div style="grid-column: span 2;">
+            <label for="mNote">Note / Bill # / Voucher Code</label>
+            <input id="mNote" class="field" placeholder="e.g. Bill #1042 or Redeemed RW-100-AB12" />
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; padding-bottom:10px; color:var(--ink);">
+            <input id="mVipBonus" type="checkbox" /> Double pts (VIP / Festival)
+          </label>
+          <button type="button" id="applyPtsBtn" class="btn btn-gold">Apply Points</button>
+        </div>
+      </section>
+
+      <section class="card" style="display:grid; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h3 style="font-family:'Playfair Display',Georgia,serif; font-size:20px;">Member Directory &amp; Leaderboard</h3>
+          <div class="actions">
+            <input id="searchBox" class="field" style="width:200px;" placeholder="Search phone/name/code..." />
+            <button type="button" id="exportCsvBtn" class="btn btn-ghost">Export CSV</button>
+            <button type="button" id="exportJsonBtn" class="btn btn-ghost">Export JSON</button>
+            <label class="btn btn-ghost" style="cursor:pointer; margin:0;">
+              Import JSON
+              <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Phone</th>
+                <th>Code</th>
+                <th>Tier</th>
+                <th>Points</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="memberRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <div style="font-weight:700; font-size:14px;">Change Staff PIN</div>
+          <div style="font-size:12px; color:var(--muted);">Stored locally on this showroom browser.</div>
+        </div>
+        <div class="actions">
+          <input id="newPinInput" type="password" inputmode="numeric" maxlength="8" class="field" style="width:140px;" placeholder="New PIN" />
+          <button type="button" id="savePinBtn" class="btn btn-ghost">Save PIN</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const STORE_KEY = 'ritu_loyalty_wallets_v1';
+      const PIN_KEY = 'ritu_loyalty_admin_pin';
+      const today = () => new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const getPin = () => localStorage.getItem(PIN_KEY) || '1234';
+      const loadAll = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch { return {}; } };
+      const saveAll = (all) => { try { localStorage.setItem(STORE_KEY, JSON.stringify(all)); } catch {} };
+      const toast = (msg) => {
+        const el = document.getElementById('toast');
+        el.textContent = msg; el.classList.add('show');
+        clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2400);
+      };
+      const tierOf = (pts) => pts >= 1500 ? 'Jaipur Royal' : pts >= 500 ? 'Gold' : 'Silver';
+
+      function render() {
+        const all = loadAll();
+        const list = Object.values(all).sort((a, b) => (b.points || 0) - (a.points || 0));
+        let balance = 0, issued = 0, redeemed = 0;
+        list.forEach(w => {
+          balance += Number(w.points) || 0;
+          (w.tx || []).forEach(t => {
+            const d = Number(t.delta) || 0;
+            if (d > 0) issued += d;
+            else redeemed += Math.abs(d);
+          });
+        });
+        document.getElementById('stMembers').textContent = list.length;
+        document.getElementById('stBalance').textContent = balance.toLocaleString('en-IN');
+        document.getElementById('stIssued').textContent = issued.toLocaleString('en-IN');
+        document.getElementById('stRedeemed').textContent = redeemed.toLocaleString('en-IN');
+
+        const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+        const filtered = list.filter(w => !q || (w.name || '').toLowerCase().includes(q) || (w.phone || '').includes(q) || (w.code || '').toLowerCase().includes(q));
+        document.getElementById('memberRows').innerHTML = filtered.length
+          ? filtered.map(w => `
+              <tr>
+                <td><strong>${w.name}</strong></td>
+                <td>+91 ${w.phone}</td>
+                <td><code>${w.code}</code></td>
+                <td><span class="pill">${tierOf(w.points)}</span></td>
+                <td style="font-weight:800; color:var(--gold);">${Number(w.points || 0).toLocaleString('en-IN')}</td>
+                <td><button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:11.5px;" data-pick="${w.phone}">Select</button></td>
+              </tr>
+            `).join('')
+          : '<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px;">No members yet.</td></tr>';
+
+        document.querySelectorAll('[data-pick]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const w = all[btn.dataset.pick];
+            if (!w) return;
+            document.getElementById('mPhone').value = w.phone;
+            document.getElementById('mName').value = w.name;
+            document.getElementById('mBill').focus();
+          });
+        });
+      }
+
+      document.getElementById('unlockBtn').addEventListener('click', () => {
+        if (document.getElementById('pinInput').value === getPin()) {
+          document.getElementById('pinGate').classList.add('hidden');
+          document.getElementById('adminApp').classList.remove('hidden');
+          document.getElementById('lockBtn').classList.remove('hidden');
+          render();
+        } else {
+          toast('Incorrect PIN.');
+        }
+      });
+      document.getElementById('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('unlockBtn').click(); });
+      document.getElementById('lockBtn').addEventListener('click', () => {
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinGate').classList.remove('hidden');
+        document.getElementById('adminApp').classList.add('hidden');
+        document.getElementById('lockBtn').classList.add('hidden');
+      });
+
+      document.getElementById('applyPtsBtn').addEventListener('click', () => {
+        const phone = document.getElementById('mPhone').value.replace(/\D/g, '').slice(-10);
+        const name = document.getElementById('mName').value.trim();
+        const bill = Number(document.getElementById('mBill').value) || 0;
+        const manual = Number(document.getElementById('mManual').value) || 0;
+        const note = document.getElementById('mNote').value.trim();
+        const vip = document.getElementById('mVipBonus').checked;
+        if (phone.length !== 10) { toast('Enter a valid 10-digit phone number.'); return; }
+        let delta = manual !== 0 ? manual : Math.floor((bill / 100) * 5) * (vip ? 2 : 1);
+        if (!delta) { toast('Enter a bill amount or manual points.'); return; }
+
+        const all = loadAll();
+        if (!all[phone]) {
+          all[phone] = { name: name || 'Member ' + phone.slice(-4), phone, code: 'RITU-' + phone.slice(-4), points: 100, referredBy: '', tx: [{ title: 'Welcome Bonus', delta: 100, date: today() }] };
+        } else if (name) {
+          all[phone].name = name;
+        }
+        all[phone].points = Math.max(0, (Number(all[phone].points) || 0) + delta);
+        all[phone].tx.unshift({ title: note || (bill > 0 ? `Bill purchase (₹${bill})` : 'Staff adjustment'), delta, date: today() });
+        saveAll(all);
+        render();
+        document.getElementById('mBill').value = '';
+        document.getElementById('mManual').value = '';
+        document.getElementById('mNote').value = '';
+        toast(`${delta > 0 ? '+' : ''}${delta} pts applied to ${all[phone].name}!`);
+      });
+
+      document.getElementById('searchBox').addEventListener('input', render);
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(loadAll(), null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `ritu-rewards-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        toast('Exported wallets JSON.');
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const rows = [['Name', 'Phone', 'Referral Code', 'Tier', 'Points']];
+        Object.values(loadAll()).forEach(w => rows.push([`"${(w.name || '').replace(/"/g, '""')}"`, w.phone, w.code, tierOf(w.points), w.points]));
+        const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `ritu-rewards-members-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        toast('Exported members CSV.');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const parsed = JSON.parse(r.result);
+            if (parsed && typeof parsed === 'object') {
+              saveAll({ ...loadAll(), ...parsed });
+              render();
+              toast('Imported wallets backup!');
+            }
+          } catch { toast('Invalid JSON file.'); }
+        };
+        r.readAsText(f);
+        e.target.value = '';
+      });
+
+      document.getElementById('savePinBtn').addEventListener('click', () => {
+        const np = (document.getElementById('newPinInput').value || '').trim();
+        if (np.length < 4) { toast('PIN must be at least 4 digits.'); return; }
+        localStorage.setItem(PIN_KEY, np);
+        document.getElementById('newPinInput').value = '';
+        toast('Staff PIN updated!');
+      });
+    })();
+  </script>
+</body>
+</html>
