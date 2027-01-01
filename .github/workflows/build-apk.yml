@@ -23,7 +23,7 @@ jobs:
           mkdir -p android/app/src/main/res/drawable-nodpi
           mkdir -p android/app/src/main/res/mipmap-xxxhdpi
           cp index.html manifest.json sw.js icon-192.png icon-512.png android/app/src/main/assets/www/
-          cp admin/index.html android/app/src/main/assets/www/admin/index.html
+          cp admin/index.html admin/manifest.json admin/sw.js android/app/src/main/assets/www/admin/
           cp icon-512.png android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png
           cp icon-512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
           cp icon-512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
@@ -86,14 +86,14 @@ jobs:
             echo "KEY_PASSWORD=riturewards123" >> "$GITHUB_ENV"
           fi
 
-      - name: Build signed Release APK
+      - name: Build signed Customer & Staff Release APKs
         working-directory: android
         env:
           APP_VERSION_NAME: ${{ steps.ver.outputs.version_name }}
           APP_VERSION_CODE: ${{ steps.ver.outputs.version_code }}
         run: |
           set -o pipefail
-          gradle --no-daemon assembleRelease --stacktrace 2>&1 | tee "$RUNNER_TEMP/gradle-build.log"
+          gradle --no-daemon assembleCustomerRelease assembleStaffRelease --stacktrace 2>&1 | tee "$RUNNER_TEMP/gradle-build.log"
 
       - name: Annotate build error on failure
         if: failure()
@@ -104,33 +104,40 @@ jobs:
             done
           fi
 
-      - name: Rename Release APK
+      - name: Rename Release APKs
         run: |
-          APK_OUT="RituRewards-${{ steps.ver.outputs.tag }}.apk"
-          cp "android/app/build/outputs/apk/release/app-release.apk" "$APK_OUT"
-          ls -lh "$APK_OUT"
-          echo "APK_OUT=$APK_OUT" >> "$GITHUB_ENV"
+          CUST_APK="RituRewards-${{ steps.ver.outputs.tag }}.apk"
+          STAFF_APK="RituStaff-${{ steps.ver.outputs.tag }}.apk"
+          cp "android/app/build/outputs/apk/customer/release/app-customer-release.apk" "$CUST_APK"
+          cp "android/app/build/outputs/apk/staff/release/app-staff-release.apk" "$STAFF_APK"
+          ls -lh "$CUST_APK" "$STAFF_APK"
+          echo "CUST_APK=$CUST_APK" >> "$GITHUB_ENV"
+          echo "STAFF_APK=$STAFF_APK" >> "$GITHUB_ENV"
 
-      - name: Upload APK artifact
+      - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: RituRewards-${{ steps.ver.outputs.tag }}-apk
-          path: ${{ env.APK_OUT }}
+          name: RituRewards-${{ steps.ver.outputs.tag }}-apks
+          path: |
+            ${{ env.CUST_APK }}
+            ${{ env.STAFF_APK }}
           retention-days: 90
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
-          name: Ritu Rewards ${{ steps.ver.outputs.tag }}
+          name: Ritu Rewards & Staff ${{ steps.ver.outputs.tag }}
           body: |
-            ## Ritu Textiles — Rewards & Referral Wallet (${{ steps.ver.outputs.tag }})
+            ## Ritu Textiles — Rewards & Staff APKs (${{ steps.ver.outputs.tag }})
 
-            Install **`${{ env.APK_OUT }}`** on any Android 7.0+ device.
+            - **Customer App:** **`${{ env.CUST_APK }}`** — Share with buyers (`Ritu Rewards`, no Staff Admin links)
+            - **Staff Admin App:** **`${{ env.STAFF_APK }}`** — Install only on showroom phones (`Ritu Staff`, opens directly to PIN login)
 
-            - Customer Loyalty & Referral Wallet (offline-ready, persistent `localStorage`)
-            - Staff Points Admin panel (`Staff Admin` link, default PIN: `1234`)
-            - Direct WhatsApp voucher claim (`+91 63504 31733`) & referral sharing (`?ref=RITU-XXXX`)
-            - JSON & CSV backup export (`Downloads/`) and import file picker
-          files: ${{ env.APK_OUT }}
+            ### Separate iOS Install Links
+            - **Customer Wallet (iOS):** `https://allthankstome.github.io/ritu-rewards-wallet/`
+            - **Staff Admin (iOS):** `https://allthankstome.github.io/ritu-rewards-wallet/admin/`
+          files: |
+            ${{ env.CUST_APK }}
+            ${{ env.STAFF_APK }}
           make_latest: "true"

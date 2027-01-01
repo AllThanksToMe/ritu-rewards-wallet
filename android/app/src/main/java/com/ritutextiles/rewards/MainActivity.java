@@ -38,7 +38,7 @@ import java.nio.charset.StandardCharsets;
 public class MainActivity extends AppCompatActivity {
 
     private static final String ASSET_ORIGIN = "https://appassets.androidplatform.net";
-    private static final String START_URL = ASSET_ORIGIN + "/assets/www/index.html";
+    private static final String START_URL = ASSET_ORIGIN + BuildConfig.START_PATH;
 
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;

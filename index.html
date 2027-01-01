@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#5b1d33" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ritu Rewards" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
   <title>Ritu Rewards — Loyalty &amp; Referral Wallet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -197,9 +201,9 @@
         </p>
       </div>
       <div class="steps-strip">
-        <div class="step-box"><div class="step-num">STEP 1</div><div class="step-title">Shop</div><div class="step-desc">1 pt per ₹100 spent</div></div>
-        <div class="step-box"><div class="step-num">STEP 2</div><div class="step-title">Refer</div><div class="step-desc">+100 pts per friend</div></div>
-        <div class="step-box"><div class="step-num">STEP 3</div><div class="step-title">Redeem</div><div class="step-desc">Vouchers &amp; perks</div></div>
+        <div class="step-box"><div class="step-num">STEP 1</div><div class="step-title">Shop</div><div class="step-desc">2+ pts per ₹100</div></div>
+        <div class="step-box"><div class="step-num">STEP 2</div><div class="step-title">Refer</div><div class="step-desc">+200 pts each</div></div>
+        <div class="step-box"><div class="step-num">STEP 3</div><div class="step-title">Redeem</div><div class="step-desc">Up to ₹900 off</div></div>
       </div>
       <form id="loginForm" class="stack">
         <div>
@@ -214,7 +218,7 @@
           <label class="lbl" for="refByInput">Friend's Referral Code (optional)</label>
           <input id="refByInput" class="field" type="text" maxlength="14" placeholder="e.g. RITU-4829" />
         </div>
-        <button type="submit" class="btn btn-primary">Open My Wallet (+50 Welcome Pts)</button>
+        <button type="submit" class="btn btn-primary">Open My Wallet (+100 Welcome Pts)</button>
       </form>
       <p class="muted" style="text-align:center; font-size:11.5px;">
         No passwords · No app store · Ritu Textiles, Jaipur
@@ -241,8 +245,8 @@
         </section>
 
         <section class="steps-strip">
-          <div class="step-box"><div class="step-num">EARN</div><div class="step-title">1 pt / ₹100</div><div class="step-desc">Credited on bills</div></div>
-          <div class="step-box"><div class="step-num">REFERRAL</div><div class="step-title">+100 pts</div><div class="step-desc">Per friend order</div></div>
+          <div class="step-box"><div class="step-num">EARN</div><div class="step-title">2 pts / ₹100</div><div class="step-desc">Up to 1.5× boost</div></div>
+          <div class="step-box"><div class="step-num">REFERRAL</div><div class="step-title">+200 pts</div><div class="step-desc">Per friend order</div></div>
           <div class="step-box"><div class="step-num">TIERS</div><div class="step-title">2k / 5k pts</div><div class="step-desc">Gold &amp; Royal</div></div>
         </section>
 
@@ -260,8 +264,8 @@
       <div class="tab-pane stack hidden" data-pane="refer">
         <section class="card stack">
           <div class="eyebrow" style="color:var(--gold)">Invite Friends</div>
-          <h2 style="font-size:22px;">Share &amp; Earn +100 Pts</h2>
-          <p class="muted">When a friend joins with your code and completes their first order, <strong>both of you earn +100 reward points</strong>.</p>
+          <h2 style="font-size:22px;">Share &amp; Earn +200 Pts</h2>
+          <p class="muted">When a friend joins with your code and completes their first order, <strong>both of you earn +200 reward points</strong>.</p>
           <div class="ref-box">
             <span class="ref-code" id="wRefCode">RITU-0000</span>
             <button type="button" class="perk-btn" id="copyRefBtn">Copy</button>
@@ -316,11 +320,11 @@
       const STORE_KEY = 'ritu_loyalty_wallets_v1';
       const ACTIVE_KEY = 'ritu_loyalty_active_phone';
       const PERKS = [
-        { id: 'off50', cost: 1000, title: '₹50 Off Voucher', desc: 'Min. order ₹1,500 · Pure Cotton Bedsheets' },
-        { id: 'off125', cost: 2000, title: '₹125 Off Voucher', desc: 'Min. order ₹3,000 · Any size or Diwan set' },
-        { id: 'ship', cost: 3500, title: 'Free Pan-India Shipping', desc: 'Min. order ₹2,500 · Standard parcel delivery' },
-        { id: 'off350', cost: 5000, title: '₹350 Off Bedsheet / Diwan', desc: 'Min. order ₹5,000 · Single, Queen or King' },
-        { id: 'razai', cost: 8500, title: '₹750 Off Jaipuri Razai', desc: 'Valid on any winter cotton quilt (600g / 1.2kg / 2kg)' }
+        { id: 'off100', cost: 1000, title: '₹100 Off Voucher', desc: 'Min. order ₹2,000 · Pure Cotton Bedsheets' },
+        { id: 'ship', cost: 2000, title: 'Free Pan-India Shipping', desc: 'Min. order ₹2,500 · Standard parcel delivery' },
+        { id: 'off275', cost: 3000, title: '₹275 Off Bedsheet / Diwan', desc: 'Min. order ₹4,500 · Single, Queen or King' },
+        { id: 'off500', cost: 5000, title: '₹500 Off Bedsheet / Dohar', desc: 'Min. order ₹7,000 · Mix & match any size' },
+        { id: 'razai', cost: 8000, title: '₹900 Off Jaipuri Razai', desc: 'Valid on any winter cotton quilt (600g / 1.2kg / 2kg)' }
       ];
 
       const toast = (msg) => {
@@ -413,13 +417,13 @@
         if (phone.length !== 10 || !name) { toast('Enter a valid 10-digit phone and name.'); return; }
         const all = loadAll();
         if (!all[phone]) {
-          const tx = [{ title: 'Welcome Bonus — Heritage Club', delta: 50, date: today() }];
-          all[phone] = { name, phone, code: genCode(phone), points: 50, referredBy: refBy && refBy !== genCode(phone) ? refBy : '', tx };
+          const tx = [{ title: 'Welcome Bonus — Heritage Club', delta: 100, date: today() }];
+          all[phone] = { name, phone, code: genCode(phone), points: 100, referredBy: refBy && refBy !== genCode(phone) ? refBy : '', tx };
           if (all[phone].referredBy) {
-            tx.unshift({ title: `Referral recorded (${all[phone].referredBy} — credited on 1st order)`, delta: 0, date: today() });
+            tx.unshift({ title: `Referral recorded (${all[phone].referredBy} — +200 pts on 1st order)`, delta: 0, date: today() });
           }
           saveAll(all);
-          toast('Welcome! +50 Welcome Pts added.');
+          toast('Welcome! +100 Welcome Pts added.');
         } else {
           all[phone].name = name;
           saveAll(all);
