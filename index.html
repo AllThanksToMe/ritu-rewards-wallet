@@ -316,6 +316,7 @@
   <script>
     (function () {
       'use strict';
+      const API_BASE = 'https://ritutextiles.in/api/rewards';
       const WA_NUMBER = '916350431733';
       const STORE_KEY = 'ritu_loyalty_wallets_v1';
       const ACTIVE_KEY = 'ritu_loyalty_active_phone';
@@ -382,15 +383,35 @@
         `).join('');
 
         document.querySelectorAll('[data-perk]').forEach(btn => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', async () => {
             const perk = PERKS.find(x => x.id === btn.dataset.perk);
             if (!perk || w.points < perk.cost) return;
-            const vCode = 'RW-' + perk.cost + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-            w.points -= perk.cost;
-            w.tx.unshift({ title: `Redeemed: ${perk.title} (${vCode})`, delta: -perk.cost, date: today() });
+            btn.disabled = true; btn.textContent = '…';
+            let vCode = '';
+            try {
+              const res = await fetch(`${API_BASE}/redeem`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ phone, perkId: perk.id })
+              });
+              const data = await res.json().catch(() => ({}));
+              if (res.ok && data.ok && data.wallet) {
+                vCode = data.voucherCode;
+                all[phone] = data.wallet;
+              } else if (res.status === 400) {
+                toast(data.error || 'Insufficient points.');
+                renderWallet(phone);
+                return;
+              }
+            } catch {}
+            if (!vCode) {
+              vCode = 'RW-' + perk.cost + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+              w.points -= perk.cost;
+              w.tx.unshift({ title: `Redeemed: ${perk.title} (${vCode})`, delta: -perk.cost, date: today() });
+            }
             saveAll(all);
             renderWallet(phone);
-            const msg = `Hi Ritu Textiles! I want to redeem my loyalty voucher:\n• Member: ${w.name} (+91 ${phone})\n• Voucher: ${vCode} (${perk.title})`;
+            const msg = `Hi Ritu Textiles! I want to redeem my loyalty voucher:\n• Member: ${all[phone].name} (+91 ${phone})\n• Voucher: ${vCode} (${perk.title})`;
             window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
             toast('Voucher ' + vCode + ' ready!');
           });
@@ -409,26 +430,42 @@
           : '<div class="muted" style="text-align:center; padding:18px;">No activity yet.</div>';
       }
 
-      document.getElementById('loginForm').addEventListener('submit', e => {
+      document.getElementById('loginForm').addEventListener('submit', async e => {
         e.preventDefault();
         const phone = document.getElementById('phoneInput').value.replace(/\D/g, '').slice(-10);
         const name = document.getElementById('nameInput').value.trim();
         const refBy = document.getElementById('refByInput').value.trim().toUpperCase();
         if (phone.length !== 10 || !name) { toast('Enter a valid 10-digit phone and name.'); return; }
         const all = loadAll();
-        if (!all[phone]) {
-          const tx = [{ title: 'Welcome Bonus — Heritage Club', delta: 100, date: today() }];
-          all[phone] = { name, phone, code: genCode(phone), points: 100, referredBy: refBy && refBy !== genCode(phone) ? refBy : '', tx };
-          if (all[phone].referredBy) {
-            tx.unshift({ title: `Referral recorded (${all[phone].referredBy} — +200 pts on 1st order)`, delta: 0, date: today() });
+        let synced = false, isNew = false;
+        try {
+          const res = await fetch(`${API_BASE}/wallet`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone, name, referredBy: refBy })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok && data.wallet) {
+            all[phone] = data.wallet;
+            synced = true;
+            isNew = !!data.isNew;
+            saveAll(all);
+          }
+        } catch {}
+        if (!synced) {
+          if (!all[phone]) {
+            const tx = [{ title: 'Welcome Bonus — Heritage Club', delta: 100, date: today() }];
+            all[phone] = { name, phone, code: genCode(phone), points: 100, referredBy: refBy && refBy !== genCode(phone) ? refBy : '', tx };
+            if (all[phone].referredBy) {
+              tx.unshift({ title: `Referral recorded (${all[phone].referredBy} — +200 pts on 1st order)`, delta: 0, date: today() });
+            }
+            isNew = true;
+          } else {
+            all[phone].name = name;
           }
           saveAll(all);
-          toast('Welcome! +100 Welcome Pts added.');
-        } else {
-          all[phone].name = name;
-          saveAll(all);
-          toast('Welcome back, ' + name + '!');
         }
+        toast(isNew ? 'Welcome! +100 Welcome Pts added.' : `Welcome back, ${all[phone].name}!`);
         localStorage.setItem(ACTIVE_KEY, phone);
         renderWallet(phone);
       });
@@ -449,7 +486,7 @@
         const w = loadAll()[phone];
         if (!w) return;
         const link = location.origin + location.pathname + '?ref=' + encodeURIComponent(w.code);
-        const msg = `Shop pure Jaipur cotton bedsheets & razais at Ritu Textiles!\nUse my referral code *${w.code}* and we both earn *+100 reward points* after your first order!\n${link}`;
+        const msg = `Shop pure Jaipur cotton bedsheets & razais at Ritu Textiles!\nUse my referral code *${w.code}* and we both earn *+200 reward points* after your first order!\n${link}`;
         window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       });
 
@@ -480,7 +517,20 @@
       }
 
       const active = localStorage.getItem(ACTIVE_KEY) || '';
-      if (active) renderWallet(active);
+      if (active) {
+        renderWallet(active);
+        fetch(`${API_BASE}/wallet?phone=${encodeURIComponent(active)}`)
+          .then(r => r.ok ? r.json() : null)
+          .then(d => {
+            if (d && d.ok && d.wallet) {
+              const all = loadAll();
+              all[active] = d.wallet;
+              saveAll(all);
+              renderWallet(active);
+            }
+          })
+          .catch(() => {});
+      }
     })();
   </script>
 </body>

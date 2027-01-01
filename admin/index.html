@@ -80,6 +80,8 @@
   <header class="topbar">
     <a class="brand" href="../">Ritu Rewards <span>Staff Admin</span></a>
     <div class="actions">
+      <span id="syncPill" class="pill" style="display:none">Live</span>
+      <button type="button" id="syncNowBtn" class="btn btn-ghost hidden" style="padding:7px 11px;font-size:12px">↻ Sync</button>
       <a href="../" class="btn btn-ghost" style="text-decoration:none">Customer Wallet</a>
       <button type="button" id="lockBtn" class="btn btn-ghost hidden">Lock</button>
     </div>
@@ -176,10 +178,44 @@
   <script>
     (function () {
       'use strict';
+      const API_BASE = 'https://ritutextiles.in/api/rewards';
       const STORE_KEY = 'ritu_loyalty_wallets_v1';
       const PIN_KEY = 'ritu_loyalty_admin_pin';
       let activeTier = 'all';
       let lastTransfer = null;
+      let sessionPin = '';
+
+      const setSyncStatus = (text, ok) => {
+        const el = document.getElementById('syncPill');
+        if (!el) return;
+        el.style.display = 'inline-block';
+        el.textContent = text;
+        el.style.borderColor = ok ? 'rgba(52,211,153,0.5)' : 'rgba(248,113,113,0.5)';
+        el.style.color = ok ? '#6ee7b7' : '#fca5a5';
+      };
+
+      const syncFromCloud = async (pinOverride) => {
+        const pin = pinOverride || sessionPin;
+        if (!pin) return { ok: false, error: 'PIN required' };
+        try {
+          const res = await fetch(`${API_BASE}/wallets`, { headers: { 'X-Admin-Pin': pin } });
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) return { ok: false, status: 401, error: data.error || 'Invalid Staff PIN' };
+          if (!res.ok || !data.ok) {
+            setSyncStatus('Offline (local)', false);
+            return { ok: false, status: res.status, error: data.error || 'Sync unavailable' };
+          }
+          const remote = data.wallets || {};
+          const merged = { ...loadAll(), ...remote };
+          saveAll(merged);
+          setSyncStatus('☁ Live Synced', true);
+          render();
+          return { ok: true, count: Object.keys(remote).length };
+        } catch {
+          setSyncStatus('Offline (local)', false);
+          return { ok: false, error: 'Network error' };
+        }
+      };
 
       const today = () => new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
       const getPin = () => localStorage.getItem(PIN_KEY) || '1234';
@@ -219,7 +255,7 @@
             : `Your *Ritu Textiles* loyalty wallet was updated by *${delta.toLocaleString('en-IN')} pts*${note ? ` (${note})` : ''}.`,
           `• Current Balance: *${Number(w.points).toLocaleString('en-IN')} pts*`,
           `• Tier: *${tierOf(w.points)}*`,
-          `• Your Referral Code: *${w.code}* (share & earn +100 pts per friend order)`,
+          `• Your Referral Code: *${w.code}* (share & earn +200 pts per friend order)`,
           `Check your wallet: https://allthankstome.github.io/ritu-rewards-wallet/`
         ].join('\n');
         window.open(`https://wa.me/91${w.phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
@@ -286,45 +322,93 @@
         render();
       }));
 
-      document.getElementById('unlockBtn').addEventListener('click', () => {
-        if (document.getElementById('pinInput').value === getPin()) {
+      document.getElementById('unlockBtn').addEventListener('click', async () => {
+        const entered = (document.getElementById('pinInput').value || '').trim();
+        if (!entered) { toast('Enter Staff PIN.'); return; }
+        const btn = document.getElementById('unlockBtn');
+        btn.disabled = true; btn.textContent = 'Checking…';
+        const cloud = await syncFromCloud(entered);
+        btn.disabled = false; btn.textContent = 'Unlock Admin';
+        if (cloud.ok || (entered === getPin() && cloud.status !== 401)) {
+          sessionPin = entered;
           document.getElementById('pinGate').classList.add('hidden');
           document.getElementById('adminApp').classList.remove('hidden');
           document.getElementById('lockBtn').classList.remove('hidden');
+          document.getElementById('syncNowBtn').classList.remove('hidden');
           render();
-        } else toast('Incorrect PIN.');
+          if (cloud.ok) toast('Synced ' + cloud.count + ' live wallets!');
+          else toast('Unlocked (offline local mode)');
+        } else {
+          toast(cloud.error || 'Incorrect PIN.');
+        }
+      });
+      document.getElementById('syncNowBtn').addEventListener('click', async () => {
+        const r = await syncFromCloud(sessionPin);
+        if (r.ok) toast('Synced ' + r.count + ' live wallets!');
+        else toast(r.error || 'Sync failed — using local data.');
       });
       document.getElementById('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('unlockBtn').click(); });
       document.getElementById('lockBtn').addEventListener('click', () => {
+        sessionPin = '';
         document.getElementById('pinInput').value = '';
         document.getElementById('pinGate').classList.remove('hidden');
         document.getElementById('adminApp').classList.add('hidden');
         document.getElementById('lockBtn').classList.add('hidden');
+        document.getElementById('syncNowBtn').classList.add('hidden');
       });
 
-      document.getElementById('applyPtsBtn').addEventListener('click', () => {
+      document.getElementById('applyPtsBtn').addEventListener('click', async () => {
         const phone = document.getElementById('mPhone').value.replace(/\D/g, '').slice(-10);
         const name = document.getElementById('mName').value.trim();
         const bill = Number(document.getElementById('mBill').value) || 0;
+        const manual = Number(document.getElementById('mManual').value) || 0;
+        const vip = document.getElementById('mVipBonus').checked;
         const note = document.getElementById('mNote').value.trim();
         const delta = calcDelta();
         if (phone.length !== 10) { toast('Enter a valid 10-digit phone.'); return; }
         if (!delta) { toast('Enter a bill amount or manual points.'); return; }
 
         const all = loadAll();
-        if (!all[phone]) {
-          all[phone] = { name: name || 'Member ' + phone.slice(-4), phone, code: 'RITU-' + phone.slice(-4), points: 50, referredBy: '', tx: [{ title: 'Welcome Bonus', delta: 50, date: today() }] };
-        } else if (name) {
-          all[phone].name = name;
+        const btn = document.getElementById('applyPtsBtn');
+        btn.disabled = true; btn.textContent = 'Saving…';
+        let syncedWallet = null, finalDelta = delta, txLabel = note || (bill > 0 ? `Bill purchase (₹${bill.toLocaleString('en-IN')})` : 'Staff adjustment');
+        try {
+          const res = await fetch(`${API_BASE}/adjust`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': sessionPin || getPin() },
+            body: JSON.stringify({ phone, name, bill, manual, vip, note })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok && data.wallet) {
+            syncedWallet = data.wallet;
+            finalDelta = data.delta;
+            txLabel = data.note || txLabel;
+            setSyncStatus('☁ Live Synced', true);
+          } else {
+            setSyncStatus('Offline (local)', false);
+          }
+        } catch {
+          setSyncStatus('Offline (local)', false);
+        } finally {
+          btn.disabled = false; btn.textContent = 'Transfer Points';
         }
-        all[phone].points = Math.max(0, (Number(all[phone].points) || 0) + delta);
-        const txLabel = note || (bill > 0 ? `Bill purchase (₹${bill.toLocaleString('en-IN')})` : 'Staff adjustment');
-        all[phone].tx.unshift({ title: txLabel, delta, date: today() });
+
+        if (syncedWallet) {
+          all[phone] = syncedWallet;
+        } else {
+          if (!all[phone]) {
+            all[phone] = { name: name || 'Member ' + phone.slice(-4), phone, code: 'RITU-' + phone.slice(-4), points: 100, referredBy: '', tx: [{ title: 'Welcome Bonus — Heritage Club', delta: 100, date: today() }] };
+          } else if (name) {
+            all[phone].name = name;
+          }
+          all[phone].points = Math.max(0, (Number(all[phone].points) || 0) + finalDelta);
+          all[phone].tx.unshift({ title: txLabel, delta: finalDelta, date: today() });
+        }
         saveAll(all);
-        lastTransfer = { w: all[phone], delta, note: txLabel };
+        lastTransfer = { w: all[phone], delta: finalDelta, note: txLabel };
         document.getElementById('sendLastWaBtn').classList.remove('hidden');
         render();
-        toast(`${delta > 0 ? '+' : ''}${delta} pts saved for ${all[phone].name}!`);
+        toast(`${finalDelta > 0 ? '+' : ''}${finalDelta} pts ${syncedWallet ? 'synced' : 'saved locally'} for ${all[phone].name}!`);
       });
 
       document.getElementById('sendLastWaBtn').addEventListener('click', () => {
