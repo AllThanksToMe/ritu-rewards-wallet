@@ -52,15 +52,19 @@
       border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 30;
     }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
-    .brand-logo { width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(242,214,128,0.45); }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 11px; object-fit: contain;
+      background: #f4e8d3; border: 1px solid rgba(242,214,128,0.58);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
     .brand-name { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 800; line-height: 1.05; }
     .brand-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: var(--gold); text-transform: uppercase; }
     .actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
 
     .wrap { max-width: 1040px; margin: 0 auto; padding: 16px 14px; display: grid; gap: 14px; }
     .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-      padding: 18px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      background: rgba(20, 14, 21, 0.92); border: 1px solid var(--line); border-radius: 20px;
+      padding: 20px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
     }
     .card h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; margin-bottom: 4px; }
     .muted { font-size: 12px; color: var(--muted); line-height: 1.45; }
@@ -72,7 +76,11 @@
       background: linear-gradient(155deg, rgba(64,15,30,0.92), rgba(20,9,14,0.96));
       border: 1px solid rgba(242,214,128,0.38);
     }
-    .pin-logo { width: 78px; height: 78px; border-radius: 20px; margin: 0 auto; border: 1.5px solid rgba(242,214,128,0.5); box-shadow: 0 10px 26px rgba(0,0,0,0.4); }
+    .pin-logo {
+      width: 94px; height: 94px; border-radius: 22px; margin: 0 auto; object-fit: contain;
+      background: #f4e8d3; border: 1.5px solid rgba(242,214,128,0.7);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.45), 0 0 0 4px rgba(242,214,128,0.18);
+    }
 
     /* Stats */
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 11px; }

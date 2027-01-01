@@ -76,9 +76,10 @@
     html.dark .topbar { background: rgba(18, 8, 12, 0.82); }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); cursor: pointer; }
     .brand-logo {
-      width: 38px; height: 38px; border-radius: 11px; object-fit: cover;
-      box-shadow: 0 4px 12px rgba(58, 13, 25, 0.25);
-      border: 1px solid rgba(212, 175, 55, 0.45);
+      width: 40px; height: 40px; border-radius: 12px; object-fit: contain;
+      background: #f4e8d3;
+      box-shadow: 0 4px 12px rgba(26, 32, 44, 0.18);
+      border: 1px solid rgba(200, 155, 45, 0.55);
     }
     .brand-title { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
     .brand-sub { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
@@ -181,10 +182,10 @@
     /* Login Hero */
     .login-hero {
       text-align: center;
-      padding: 28px 20px 24px;
-      background: linear-gradient(155deg, #4b1121 0%, #2b0711 100%);
+      padding: 36px 24px 30px;
+      background: linear-gradient(155deg, #271722 0%, #171019 60%, #0f0b11 100%);
       color: #fff;
-      border: 1px solid rgba(242, 214, 128, 0.35);
+      border: 1px solid rgba(242, 214, 128, 0.38);
       position: relative;
       overflow: hidden;
     }
@@ -195,9 +196,11 @@
       pointer-events: none;
     }
     .login-logo {
-      width: 92px; height: 92px; border-radius: 24px; margin-bottom: 14px;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.42);
-      border: 1.5px solid rgba(242, 214, 128, 0.5);
+      width: 108px; height: 108px; border-radius: 26px; margin-bottom: 18px;
+      background: #f4e8d3;
+      object-fit: contain;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), 0 0 0 4px rgba(242, 214, 128, 0.22);
+      border: 1.5px solid rgba(242, 214, 128, 0.72);
       animation: floatSlow 4.2s ease-in-out infinite;
     }
     .login-hero h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; line-height: 1.12; margin-bottom: 8px; color: #fffaf0; }
@@ -249,13 +252,15 @@
     /* Luxury Membership Card */
     .member-card {
       position: relative; overflow: hidden;
-      border-radius: 24px; padding: 20px;
-      background: linear-gradient(145deg, #521325 0%, #2b0712 65%, #1d040b 100%);
+      border-radius: 26px; padding: 24px;
+      background: linear-gradient(145deg, #271722 0%, #171019 58%, #0f0b11 100%);
       color: #fffaf0;
       border: 1px solid rgba(242, 214, 128, 0.42);
-      box-shadow: 0 22px 44px rgba(43, 7, 18, 0.35);
-      display: grid; gap: 14px;
+      box-shadow: 0 26px 56px rgba(15, 11, 17, 0.36);
+      display: grid; gap: 16px;
+      transition: transform 240ms var(--ease), box-shadow 240ms var(--ease);
     }
+    .member-card:hover { transform: translateY(-2px); box-shadow: 0 30px 64px rgba(15, 11, 17, 0.46); }
     .member-card::before {
       content: ''; position: absolute; inset: 0;
       background: radial-gradient(circle at 85% 15%, rgba(242,214,128,0.22), transparent 48%);
@@ -269,7 +274,11 @@
     }
     .mc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; position: relative; z-index: 1; }
     .mc-identity { display: flex; align-items: center; gap: 10px; }
-    .mc-logo { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(242,214,128,0.5); }
+    .mc-logo {
+      width: 48px; height: 48px; border-radius: 13px; object-fit: contain;
+      background: #f4e8d3; border: 1.5px solid rgba(242,214,128,0.68);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+    }
     .mc-name { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 800; line-height: 1.1; }
     .mc-phone { font-size: 11.5px; color: rgba(255,246,232,0.72); margin-top: 2px; }
     .tier-badge {
