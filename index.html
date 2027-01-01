@@ -465,8 +465,8 @@
       <div class="card login-hero anim-in">
         <img src="./icon-192.png" alt="Ritu Rewards Crest" class="login-logo" />
         <h1>Shop Cotton. Earn Rupees.</h1>
-        <p>Every point equals one real rupee at Ritu Textiles, Jaipur. Unlock Bronze, Silver, Gold &amp; Royal perks.</p>
-        <span class="ratio-chip">1 Point = ₹1 · Valid 1 Jan – 31 Dec</span>
+        <p>Earn points on every cotton bedsheet, diwan set, dohar &amp; Jaipuri razai. Unlock Bronze, Silver, Gold &amp; Royal perks.</p>
+        <span class="ratio-chip">Valid 1 Jan – 31 Dec · Jaipur Heritage Club</span>
       </div>
 
       <form id="loginForm" class="card form-stack anim-in delay-1">
@@ -520,7 +520,7 @@
           </div>
           <div class="mc-balance">
             <div class="mc-pts tabular"><span id="wPointsNum" style="font-size:46px;color:#fffdf8;margin:0">0</span><span>pts</span></div>
-            <div class="mc-rupee tabular">1:1 Value · Equals ₹<span id="wRupeeVal">0</span></div>
+            <div class="mc-rupee tabular">Reward value · ₹<span id="wRupeeVal">0</span></div>
           </div>
           <div class="mc-prog">
             <div class="prog-track"><div class="prog-fill" id="wProgFill" style="width:0%"></div></div>
@@ -548,7 +548,7 @@
         <div class="qa-grid anim-in delay-2">
           <button type="button" class="qa-tile" data-jump="rewards">
             <strong>Redeem ₹ Vouchers</strong>
-            <span>1 pt = ₹1 instant off</span>
+            <span>Unlock savings vouchers</span>
           </button>
           <button type="button" class="qa-tile" data-jump="earn">
             <strong>Earn Extra Points</strong>
@@ -565,10 +565,10 @@
         </div>
       </div>
 
-      <!-- TAB 2: REWARDS (1:1) -->
+      <!-- TAB 2: REWARDS -->
       <div class="tab-pane hidden" data-pane="rewards" style="display:grid; gap:14px;">
         <div class="card anim-in">
-          <div class="card-title">Redeem Rewards (1 pt = ₹1)</div>
+          <div class="card-title">Redeem Rewards</div>
           <p class="muted">Tap any voucher below to generate a verified code and redeem on WhatsApp or in showroom.</p>
         </div>
         <div class="clause-box">
@@ -669,7 +669,7 @@
       </div>
       <div class="muted" id="vModalTitle">Show this code at Ritu Textiles billing counter.</div>
       <div class="voucher-code tabular" id="vModalCode">RT-000-XXXX</div>
-      <div class="clause-box">1 pt = ₹1 · Valid until <strong id="vModalExp">31 Dec</strong>. Orders using referral points cannot be combined with any further discount.</div>
+      <div class="clause-box">Valid until <strong id="vModalExp">31 Dec</strong>. Orders using referral points cannot be combined with any further discount.</div>
       <button type="button" class="btn btn-gold" id="copyVoucherBtn">Copy Voucher Code</button>
       <button type="button" class="btn btn-ghost" id="optWaVoucherBtn" style="font-size:12.5px;">Optional: Send copy to WhatsApp</button>
     </div>
@@ -705,7 +705,7 @@
       ];
 
       const PERKS = [
-        { id: 'off100', cost: 100, title: '₹100 Off Voucher', desc: '1:1 value · Min. order ₹1,000' },
+        { id: 'off100', cost: 100, title: '₹100 Off Voucher', desc: 'Instant showroom savings · Min. order ₹1,000' },
         { id: 'ship', cost: 250, title: '₹250 Off / Free Shipping', desc: 'Pan-India parcel or direct discount · Min. ₹2,000' },
         { id: 'off500', cost: 500, title: '₹500 Off Bedsheet / Diwan', desc: 'Single, Queen or King cotton set · Min. ₹3,500' },
         { id: 'off1000', cost: 1000, title: '₹1,000 Off Double / Dohar', desc: 'Mix & match cotton sheets or dohars · Min. ₹6,000' },
@@ -890,7 +890,7 @@
               vCode = 'RT-' + perk.cost + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
               w.points -= perk.cost;
               if (!Array.isArray(w.tx)) w.tx = [];
-              w.tx.unshift({ title: `Redeemed: ${perk.title} (${vCode} · 1 pt = ₹1)`, delta: -perk.cost, cat: 'redeem', date: todayStr() });
+              w.tx.unshift({ title: `Redeemed: ${perk.title} (${vCode})`, delta: -perk.cost, cat: 'redeem', date: todayStr() });
             }
             saveAll(all);
             burstConfetti();
@@ -898,7 +898,7 @@
             document.getElementById('vModalTitle').textContent = `${perk.title} · Show at billing counter`;
             document.getElementById('vModalCode').textContent = vCode;
             document.getElementById('vModalExp').textContent = `31 Dec ${new Date().getFullYear()}`;
-            document.getElementById('voucherModal').dataset.waMsg = `Hi Ritu Textiles! My voucher code is ${vCode} (${perk.title}, 1 pt = ₹1). Member: ${all[phone].name} (+91 ${phone}).`;
+            document.getElementById('voucherModal').dataset.waMsg = `Hi Ritu Textiles! My voucher code is ${vCode} (${perk.title}). Member: ${all[phone].name} (+91 ${phone}).`;
             document.getElementById('voucherModal').classList.remove('hidden');
             toast('Voucher ' + vCode + ' ready in app!');
           });
