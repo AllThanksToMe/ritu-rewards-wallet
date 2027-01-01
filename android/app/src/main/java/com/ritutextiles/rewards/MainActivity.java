@@ -153,7 +153,10 @@ public class MainActivity extends AppCompatActivity {
         });
 
         if (savedInstanceState != null) webView.restoreState(savedInstanceState);
-        else webView.loadUrl(START_URL);
+        else {
+            webView.loadUrl(START_URL);
+            AppUpdater.checkForUpdate(this, true);
+        }
     }
 
     @Override
@@ -163,6 +166,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public class AndroidBridge {
+        @JavascriptInterface
+        public void checkForUpdates() {
+            AppUpdater.checkForUpdate(MainActivity.this, false);
+        }
+
         @JavascriptInterface
         public void saveTextFile(String fileName, String content) {
             runOnUiThread(() -> {
