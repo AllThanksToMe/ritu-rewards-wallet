@@ -3,315 +3,568 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#5b1d33" />
+  <meta name="theme-color" content="#3a0d19" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ritu Rewards" />
+  <link rel="icon" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
-  <title>Ritu Rewards — Loyalty &amp; Referral Wallet</title>
+  <title>Ritu Rewards — Ritu Textiles, Jaipur</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f0e6;
-      --card: #ffffff;
-      --subtle: #efe5d5;
-      --line: #e0cfB5;
-      --ink: #22141a;
-      --muted: #6c5951;
-      --brand: #5b1d33;
-      --gold: #b88a44;
-      --gold-soft: #f6ebd4;
-      --ok: #15803d;
-      --bad: #dc2626;
+      --bg: #f8f3ec;
+      --bg-grad: radial-gradient(circle at 12% 0%, #fffdf9 0%, #f5ece0 55%, #efe2d2 100%);
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --subtle: #f3eadf;
+      --line: rgba(90, 24, 40, 0.12);
+      --ink: #221317;
+      --muted: #6e575c;
+      --burg: #561426;
+      --burg-deep: #320914;
+      --gold: #c89b2d;
+      --gold-bright: #f2d680;
+      --gold-soft: rgba(200, 155, 45, 0.14);
+      --ok: #0d7a5f;
+      --warn: #b45309;
+      --shadow: 0 14px 36px rgba(58, 13, 25, 0.10);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     html.dark {
-      --bg: #0b0e14;
-      --card: #131823;
-      --subtle: #1b2232;
-      --line: #283247;
-      --ink: #f4f6fa;
-      --muted: #94a3b8;
-      --brand: #d4af37;
-      --gold: #e5c17b;
-      --gold-soft: rgba(212, 175, 55, 0.12);
+      --bg: #12080c;
+      --bg-grad: radial-gradient(circle at 15% 0%, #2a0d17 0%, #16090e 52%, #0c0508 100%);
+      --card: rgba(34, 15, 22, 0.88);
+      --card-solid: #220f16;
+      --subtle: rgba(255, 255, 255, 0.06);
+      --line: rgba(242, 214, 128, 0.18);
+      --ink: #fbf6ee;
+      --muted: #c2aab0;
+      --burg: #e8c468;
+      --burg-deep: #240811;
+      --gold-soft: rgba(232, 196, 104, 0.16);
       --ok: #34d399;
-      --bad: #f87171;
+      --warn: #fbbf24;
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg-grad);
+      background-color: var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
     }
+    .hidden { display: none !important; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Top Header */
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 16px;
-      background: var(--card);
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: calc(11px + env(safe-area-inset-top)) 16px 11px;
+      background: rgba(248, 243, 236, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 25;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-    .brand-mark {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: linear-gradient(135deg, #5b1d33, #8f2f53);
-      color: #f6dc82; display: grid; place-items: center;
-      font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 14px;
-      box-shadow: 0 4px 12px rgba(91, 29, 51, 0.25);
+    html.dark .topbar { background: rgba(18, 8, 12, 0.82); }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); cursor: pointer; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 11px; object-fit: cover;
+      box-shadow: 0 4px 12px rgba(58, 13, 25, 0.25);
+      border: 1px solid rgba(212, 175, 55, 0.45);
     }
-    .brand-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 18px; line-height: 1.05; }
-    .brand-sub { font-size: 10px; color: var(--muted); font-weight: 700; letter-spacing: 0.1em; }
-    .icon-btn {
-      background: var(--subtle); border: 1px solid var(--line); color: var(--ink);
-      border-radius: 9px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+    .brand-title { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+    .top-actions { display: flex; gap: 7px; align-items: center; }
+    .pill-btn {
+      padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid var(--line); background: var(--card-solid); color: var(--ink);
+      cursor: pointer; transition: transform 160ms var(--ease), opacity 160ms var(--ease);
     }
-    .wrap { max-width: 520px; margin: 0 auto; padding: 18px 14px; display: grid; gap: 14px; }
+    .pill-btn:active { transform: scale(0.95); }
+
+    /* Main Wrap */
+    .wrap { max-width: 480px; margin: 0 auto; padding: 16px 14px 20px; display: grid; gap: 14px; }
+
+    /* Animations */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-120%) skewX(-22deg); }
+      100% { transform: translateX(220%) skewX(-22deg); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .anim-in { animation: riseIn 420ms var(--ease) both; }
+    .delay-1 { animation-delay: 55ms; }
+    .delay-2 { animation-delay: 110ms; }
+    .delay-3 { animation-delay: 165ms; }
+
+    /* Cards */
     .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-      padding: 18px; box-shadow: 0 6px 24px rgba(34, 20, 26, 0.05);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
     }
-    .member-card {
-      background: linear-gradient(135deg, #5b1d33 0%, #3a1220 65%, #2a0d17 100%);
-      color: #fff; border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 20px;
-      padding: 20px; position: relative; overflow: hidden;
-      box-shadow: 0 14px 36px rgba(58, 18, 32, 0.35);
+    .card-title { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .muted { color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+
+    /* Login Hero */
+    .login-hero {
+      text-align: center;
+      padding: 28px 20px 24px;
+      background: linear-gradient(155deg, #4b1121 0%, #2b0711 100%);
+      color: #fff;
+      border: 1px solid rgba(242, 214, 128, 0.35);
+      position: relative;
+      overflow: hidden;
     }
-    html.dark .member-card {
-      background: linear-gradient(135deg, #1d2638 0%, #121826 70%, #0d121d 100%);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-    }
-    .member-card::after {
-      content: ""; position: absolute; right: -45px; top: -45px; width: 160px; height: 160px;
-      border-radius: 50%; background: radial-gradient(circle, rgba(244, 216, 122, 0.22), transparent 70%);
+    .login-hero::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(242,214,128,0.12), transparent);
+      animation: shimmer 5.5s infinite;
       pointer-events: none;
     }
-    .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #f4d87a; }
-    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
-    .pts-big { font-size: 46px; font-weight: 800; line-height: 1.05; margin: 8px 0 2px; font-variant-numeric: tabular-nums; }
-    .pts-sub { font-size: 12.5px; color: rgba(255,255,255,0.8); }
-    .tier-badge {
-      display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
-      background: rgba(212,175,55,0.18); border: 1px solid rgba(244,216,122,0.55);
-      color: #fde68a; border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 800;
+    .login-logo {
+      width: 92px; height: 92px; border-radius: 24px; margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.42);
+      border: 1.5px solid rgba(242, 214, 128, 0.5);
+      animation: floatSlow 4.2s ease-in-out infinite;
     }
-    .prog-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.16); overflow: hidden; margin-top: 14px; }
-    .prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #d4af37, #fde68a); transition: width 0.35s ease; }
-    .prog-label { font-size: 11.5px; color: rgba(255,255,255,0.78); margin-top: 6px; display: flex; justify-content: space-between; }
-    .steps-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .step-box {
-      background: var(--subtle); border: 1px solid var(--line); border-radius: 12px;
-      padding: 10px 8px; text-align: center;
+    .login-hero h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; line-height: 1.12; margin-bottom: 8px; color: #fffaf0; }
+    .login-hero p { font-size: 13px; color: rgba(255, 246, 232, 0.85); max-width: 300px; margin: 0 auto 14px; line-height: 1.5; }
+    .ratio-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(242, 214, 128, 0.16);
+      border: 1px solid rgba(242, 214, 128, 0.45);
+      color: var(--gold-bright); font-size: 12px; font-weight: 800;
     }
-    .step-num { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.06em; }
-    .step-title { font-size: 12px; font-weight: 800; margin-top: 2px; }
-    .step-desc { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+
+    /* Form */
+    .form-stack { display: grid; gap: 11px; }
+    label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
     .field {
-      width: 100%; padding: 11px 13px; border-radius: 10px;
-      border: 1px solid var(--line); background: var(--subtle); color: var(--ink);
-      font-size: 14px; font-family: inherit;
+      width: 100%; padding: 12px 13px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--card-solid);
+      color: var(--ink); font-family: inherit; font-size: 14px;
+      transition: border-color 180ms var(--ease), transform 180ms var(--ease);
     }
+    .field:focus { outline: none; border-color: var(--gold); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Buttons */
     .btn {
-      width: 100%; padding: 12px 14px; border-radius: 11px; border: none;
-      font-weight: 800; font-size: 13.5px; cursor: pointer; font-family: inherit;
+      width: 100%; padding: 13px 16px; border-radius: 13px; border: none;
+      font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 150ms var(--ease), opacity 150ms var(--ease);
+      text-decoration: none;
     }
-    .btn-primary { background: #5b1d33; color: #fff; }
-    html.dark .btn-primary { background: #d4af37; color: #0b0e14; }
-    .btn-ghost { background: var(--subtle); color: var(--ink); border: 1px solid var(--line); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-gold {
+      background: linear-gradient(135deg, #f2d680 0%, #c89b2d 100%);
+      color: #241305;
+      box-shadow: 0 8px 20px rgba(200, 155, 45, 0.30);
+    }
+    .btn-burg {
+      background: linear-gradient(135deg, #69192f 0%, #3a0d19 100%);
+      color: #fff;
+    }
+    .btn-ghost {
+      background: var(--subtle); color: var(--ink); border: 1px solid var(--line);
+    }
     .btn-wa { background: #15803d; color: #fff; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .ref-box {
-      display: flex; align-items: center; justify-content: space-between;
-      background: var(--gold-soft); border: 1.5px dashed var(--gold);
-      border-radius: 12px; padding: 12px 14px;
+
+    /* Luxury Membership Card */
+    .member-card {
+      position: relative; overflow: hidden;
+      border-radius: 24px; padding: 20px;
+      background: linear-gradient(145deg, #521325 0%, #2b0712 65%, #1d040b 100%);
+      color: #fffaf0;
+      border: 1px solid rgba(242, 214, 128, 0.42);
+      box-shadow: 0 22px 44px rgba(43, 7, 18, 0.35);
+      display: grid; gap: 14px;
     }
-    .ref-code { font-size: 20px; font-weight: 800; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+    .member-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(242,214,128,0.22), transparent 48%);
+      pointer-events: none;
+    }
+    .member-card::after {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.09), transparent);
+      animation: shimmer 6s infinite;
+      pointer-events: none;
+    }
+    .mc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; position: relative; z-index: 1; }
+    .mc-identity { display: flex; align-items: center; gap: 10px; }
+    .mc-logo { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(242,214,128,0.5); }
+    .mc-name { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 800; line-height: 1.1; }
+    .mc-phone { font-size: 11.5px; color: rgba(255,246,232,0.72); margin-top: 2px; }
+    .tier-badge {
+      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      background: rgba(242, 214, 128, 0.18); color: #fde68a; border: 1px solid rgba(242, 214, 128, 0.5);
+    }
+    .mc-balance { position: relative; z-index: 1; }
+    .mc-pts { font-size: 46px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: #fffdf8; }
+    .mc-pts span { font-size: 16px; color: #f2d680; font-weight: 700; margin-left: 4px; }
+    .mc-rupee {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      background: rgba(52, 211, 153, 0.18); color: #86efac; border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .mc-prog { position: relative; z-index: 1; display: grid; gap: 6px; }
+    .prog-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f2d680, #d4af37); transition: width 650ms var(--ease); }
+    .prog-meta { display: flex; justify-content: space-between; font-size: 11px; color: rgba(255,246,232,0.8); font-weight: 600; }
+    .mc-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: relative; z-index: 1; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.12); }
+
+    /* Validity bar */
+    .validity-card { display: grid; gap: 8px; padding: 14px 16px; }
+    .val-head { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 800; }
+    .val-track { height: 6px; border-radius: 999px; background: var(--subtle); overflow: hidden; }
+    .val-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), #6b1b30); }
+
+    /* Tier Ladder */
+    .tier-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 8px; }
+    .tier-box {
+      padding: 12px; border-radius: 14px; border: 1px solid var(--line);
+      background: var(--subtle); display: grid; gap: 3px;
+      transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+    }
+    .tier-box.current { border-color: var(--gold); background: var(--gold-soft); transform: scale(1.015); }
+    .tier-name { font-weight: 800; font-size: 13.5px; }
+    .tier-rate { font-size: 12px; font-weight: 800; color: var(--burg); }
+    .tier-req { font-size: 11px; color: var(--muted); }
+
+    /* Perks Grid */
+    .perk-list { display: grid; gap: 10px; }
     .perk-card {
-      background: var(--subtle); border: 1px solid var(--line); border-radius: 12px;
-      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 14px; border-radius: 16px; background: var(--card-solid);
+      border: 1px solid var(--line); transition: transform 160ms var(--ease), border-color 160ms var(--ease);
     }
+    .perk-card:hover { border-color: var(--gold); transform: translateY(-1px); }
     .perk-title { font-size: 14px; font-weight: 800; }
-    .perk-desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .perk-desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .perk-btn {
-      padding: 8px 13px; border-radius: 9px; font-size: 12px; font-weight: 800;
-      border: 1px solid var(--gold); background: var(--card); color: var(--ink);
-      cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums;
+      flex-shrink: 0; padding: 9px 13px; border-radius: 11px; border: none;
+      background: linear-gradient(135deg, #f2d680, #c89b2d); color: #241305;
+      font-weight: 800; font-size: 12px; cursor: pointer; font-family: inherit;
     }
-    .perk-btn:disabled { opacity: 0.42; border-color: var(--line); cursor: not-allowed; }
+    .perk-btn:disabled { background: var(--subtle); color: var(--muted); cursor: not-allowed; }
+
+    /* Clause Warning */
+    .clause-box {
+      padding: 11px 13px; border-radius: 12px;
+      background: rgba(180, 83, 9, 0.09); border: 1px solid rgba(180, 83, 9, 0.30);
+      font-size: 12px; color: var(--warn); font-weight: 600; line-height: 1.45;
+    }
+
+    /* Quick Actions Grid */
+    .qa-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .qa-tile {
+      padding: 14px; border-radius: 16px; border: 1px solid var(--line);
+      background: var(--card-solid); cursor: pointer; text-align: left;
+      display: grid; gap: 3px; font-family: inherit; color: var(--ink);
+      transition: transform 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .qa-tile:active { transform: scale(0.97); }
+    .qa-tile strong { font-size: 13.5px; }
+    .qa-tile span { font-size: 11.5px; color: var(--muted); }
+
+    /* Activity Rows */
+    .chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid var(--line); background: var(--card-solid); color: var(--ink);
+      cursor: pointer; white-space: nowrap;
+    }
+    .chip.active { background: var(--burg); color: #fff; border-color: transparent; }
+    html.dark .chip.active { color: #1f0a10; }
     .tx-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 13px;
     }
     .tx-row:last-child { border-bottom: none; }
-    .tx-plus { color: var(--ok); font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .tx-minus { color: var(--bad); font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .tx-plus { color: var(--ok); font-weight: 800; white-space: nowrap; }
+    .tx-minus { color: #dc2626; font-weight: 800; white-space: nowrap; }
+
+    /* Bottom Nav */
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: var(--card); border-top: 1px solid var(--line);
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: max(10px, env(safe-area-inset-bottom));
+      width: min(456px, calc(100% - 20px));
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      padding: 6px; border-radius: 18px;
+      background: rgba(255, 252, 247, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 34px rgba(58, 13, 25, 0.18);
+      backdrop-filter: blur(14px);
+      z-index: 40;
     }
+    html.dark .bottom-nav { background: rgba(28, 12, 18, 0.94); }
     .nav-btn {
-      background: transparent; border: none; color: var(--muted);
-      display: grid; justify-items: center; gap: 2px; padding: 6px 4px;
-      font-size: 11px; font-weight: 700; cursor: pointer; border-radius: 10px; font-family: inherit;
+      padding: 9px 6px; border-radius: 13px; border: none; background: transparent;
+      color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 800;
+      display: grid; justify-items: center; gap: 3px; cursor: pointer;
+      transition: background 180ms var(--ease), color 180ms var(--ease), transform 140ms var(--ease);
     }
-    .nav-btn.active { color: var(--brand); background: var(--gold-soft); }
-    .nav-ico { font-size: 16px; line-height: 1; }
-    .muted { color: var(--muted); font-size: 12.5px; line-height: 1.45; }
-    .lbl { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
-    .stack { display: grid; gap: 11px; }
-    .hidden { display: none !important; }
+    .nav-btn:active { transform: scale(0.94); }
+    .nav-btn.active { background: var(--gold-soft); color: var(--burg); }
+    .nav-ic { font-size: 16px; line-height: 1; }
+
+    /* Ref Code Display */
+    .ref-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: 13px;
+      background: var(--gold-soft); border: 1px dashed var(--gold);
+    }
+    .ref-code { font-size: 19px; font-weight: 800; letter-spacing: 0.08em; color: var(--burg); }
+
+    /* Toast & Confetti */
     .toast {
-      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%);
-      background: #111827; color: #fff; border: 1px solid var(--gold);
-      padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60; white-space: nowrap;
+      position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%) translateY(10px);
+      background: #220911; color: #fffaf0; border: 1px solid var(--gold);
+      padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+      z-index: 90; max-width: calc(100% - 28px); text-align: center;
     }
-    .toast.show { opacity: 1; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 80; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
+  <canvas id="confettiCanvas"></canvas>
+
   <header class="topbar">
-    <a class="brand" href="./">
-      <div class="brand-mark">RT</div>
+    <a class="brand" href="./index.html" id="brandHomeLink">
+      <img src="./icon-192.png" alt="Ritu Rewards" class="brand-logo" />
       <div>
         <div class="brand-title">Ritu Rewards</div>
-        <div class="brand-sub">JAIPUR HERITAGE CLUB</div>
+        <div class="brand-sub">Jaipur Heritage Club</div>
       </div>
     </a>
-    <button type="button" class="icon-btn" id="themeBtn">Dark</button>
+    <div class="top-actions">
+      <button type="button" id="themeBtn" class="pill-btn">Dark</button>
+    </div>
   </header>
 
   <main class="wrap">
-    <!-- Onboarding / Login -->
-    <section class="card stack" id="loginCard">
-      <div>
-        <div class="eyebrow" style="color:var(--gold)">Welcome to the Club</div>
-        <h1 style="font-size:26px; margin-top:4px;">Your Loyalty Wallet</h1>
-        <p class="muted" style="margin-top:6px;">
-          Collect points on every pure cotton bedsheet, diwan set, and Jaipuri razai order. Unlock vouchers &amp; free Pan-India shipping.
-        </p>
+    <!-- Login / Join Card -->
+    <section id="loginView" class="form-stack">
+      <div class="card login-hero anim-in">
+        <img src="./icon-192.png" alt="Ritu Rewards Crest" class="login-logo" />
+        <h1>Shop Cotton. Earn Rupees.</h1>
+        <p>Every point equals one real rupee at Ritu Textiles, Jaipur. Unlock Bronze, Silver, Gold &amp; Royal perks.</p>
+        <span class="ratio-chip">1 Point = ₹1 · Valid 1 Jan – 31 Dec</span>
       </div>
-      <div class="steps-strip">
-        <div class="step-box"><div class="step-num">STEP 1</div><div class="step-title">Shop</div><div class="step-desc">2+ pts per ₹100</div></div>
-        <div class="step-box"><div class="step-num">STEP 2</div><div class="step-title">Refer</div><div class="step-desc">+200 pts each</div></div>
-        <div class="step-box"><div class="step-num">STEP 3</div><div class="step-title">Redeem</div><div class="step-desc">Up to ₹900 off</div></div>
-      </div>
-      <form id="loginForm" class="stack">
+
+      <form id="loginForm" class="card form-stack anim-in delay-1">
+        <div class="card-title">Open Your Rewards Wallet</div>
+        <p class="muted">New members receive <strong>+50 Welcome Pts (₹50)</strong> instantly.</p>
         <div>
-          <label class="lbl" for="phoneInput">10-digit WhatsApp / Mobile Number</label>
-          <input id="phoneInput" class="field" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="e.g. 9876543210" required />
+          <label for="phoneInput">Mobile Number (WhatsApp) *</label>
+          <input id="phoneInput" type="tel" inputmode="numeric" maxlength="10" class="field" placeholder="10-digit mobile number" required />
         </div>
         <div>
-          <label class="lbl" for="nameInput">Your Full Name</label>
-          <input id="nameInput" class="field" type="text" maxlength="40" placeholder="e.g. Meera Sharma" required />
+          <label for="nameInput">Full Name *</label>
+          <input id="nameInput" type="text" class="field" placeholder="Your name" required />
+        </div>
+        <div class="row-2">
+          <div>
+            <label for="dobInput">Birthday (+100 pts)</label>
+            <input id="dobInput" type="date" class="field" />
+          </div>
+          <div>
+            <label for="annivInput">Anniversary (+100 pts)</label>
+            <input id="annivInput" type="date" class="field" />
+          </div>
         </div>
         <div>
-          <label class="lbl" for="refByInput">Friend's Referral Code (optional)</label>
-          <input id="refByInput" class="field" type="text" maxlength="14" placeholder="e.g. RITU-4829" />
+          <label for="refByInput">Friend's Referral Code (New Customers Only)</label>
+          <input id="refByInput" type="text" class="field" placeholder="e.g. RITU-1234" />
         </div>
-        <button type="submit" class="btn btn-primary">Open My Wallet (+100 Welcome Pts)</button>
+        <div class="clause-box">
+          Referral rule: Only new customers can enter a code. The <strong>+50 pts (₹50)</strong> reward is credited to the <strong>referrer only</strong>. Orders using referral points cannot be combined with any further discount.
+        </div>
+        <button type="submit" id="loginBtn" class="btn btn-gold">Open My Wallet</button>
       </form>
-      <p class="muted" style="text-align:center; font-size:11.5px;">
-        No passwords · No app store · Ritu Textiles, Jaipur
-      </p>
     </section>
 
-    <!-- Logged-In App -->
-    <div id="walletView" class="stack hidden">
-      <!-- Tab: Home -->
-      <div class="tab-pane stack" data-pane="home">
-        <section class="member-card">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-            <div>
-              <div class="eyebrow">Ritu Textiles · Heritage Member</div>
-              <div id="wName" style="font-family:'Playfair Display',Georgia,serif; font-size:22px; font-weight:700; margin-top:2px;">Member</div>
+    <!-- Logged-In Wallet View -->
+    <section id="walletView" class="hidden" style="display:grid; gap:14px;">
+
+      <!-- TAB 1: WALLET -->
+      <div class="tab-pane" data-pane="wallet" style="display:grid; gap:14px;">
+        <div class="member-card anim-in">
+          <div class="mc-top">
+            <div class="mc-identity">
+              <img src="./icon-192.png" alt="Ritu Rewards" class="mc-logo" />
+              <div>
+                <div class="mc-name" id="wName">—</div>
+                <div class="mc-phone" id="wPhone">+91 —</div>
+              </div>
             </div>
-            <button type="button" id="logoutBtn" class="icon-btn" style="background:rgba(255,255,255,0.14); border-color:rgba(255,255,255,0.28); color:#fff;">Switch</button>
+            <span class="tier-badge" id="wTierBadge">Bronze</span>
           </div>
-          <div class="pts-big" id="wPoints">0</div>
-          <div class="pts-sub">Reward Points &nbsp;·&nbsp; ID: <strong id="wMemberId">+91 —</strong></div>
-          <div class="tier-badge" id="wTier">◆ Silver Member</div>
-          <div class="prog-track"><div class="prog-fill" id="wProgFill" style="width:0%"></div></div>
-          <div class="prog-label"><span id="wProgLabel">2,000 pts to Gold</span><span id="wProgPct">0%</span></div>
-        </section>
-
-        <section class="steps-strip">
-          <div class="step-box"><div class="step-num">EARN</div><div class="step-title">2 pts / ₹100</div><div class="step-desc">Up to 1.5× boost</div></div>
-          <div class="step-box"><div class="step-num">REFERRAL</div><div class="step-title">+200 pts</div><div class="step-desc">Per friend order</div></div>
-          <div class="step-box"><div class="step-num">TIERS</div><div class="step-title">2k / 5k pts</div><div class="step-desc">Gold &amp; Royal</div></div>
-        </section>
-
-        <section class="card stack">
-          <h2 style="font-size:19px;">Quick Actions</h2>
-          <div class="grid-2">
-            <button type="button" class="btn btn-wa" id="quickShareBtn">Invite on WA</button>
-            <button type="button" class="btn btn-primary" id="quickRewardsBtn">View Rewards</button>
+          <div class="mc-balance">
+            <div class="mc-pts tabular"><span id="wPointsNum" style="font-size:46px;color:#fffdf8;margin:0">0</span><span>pts</span></div>
+            <div class="mc-rupee tabular">1:1 Value · Equals ₹<span id="wRupeeVal">0</span></div>
           </div>
-          <p class="muted" style="font-size:11.5px; text-align:center;">Show your mobile number at the Jaipur showroom or share on WhatsApp when placing an order to collect points.</p>
-        </section>
+          <div class="mc-prog">
+            <div class="prog-track"><div class="prog-fill" id="wProgFill" style="width:0%"></div></div>
+            <div class="prog-meta">
+              <span id="wProgLabel">Next tier</span>
+              <span id="wRateLabel" class="tabular">1 pt / ₹100</span>
+            </div>
+          </div>
+          <div class="mc-foot">
+            <span style="font-size:11px;color:rgba(255,246,232,0.75);" id="wSyncStatus">Cloud synced</span>
+            <button type="button" id="logoutBtn" class="pill-btn" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);">Switch</button>
+          </div>
+        </div>
+
+        <div class="card validity-card anim-in delay-1">
+          <div class="val-head">
+            <span>Annual Points Cycle (<span id="valYear">2027</span>)</span>
+            <span id="valDaysLeft" class="tabular" style="color:var(--burg);">— days left</span>
+          </div>
+          <div class="val-track"><div class="val-fill" id="valFill" style="width:0%"></div></div>
+          <p class="muted" style="font-size:11.5px;">All points are valid from <strong>1 Jan to 31 Dec</strong> each calendar year and reset on 1 Jan.</p>
+        </div>
+
+        <div class="qa-grid anim-in delay-2">
+          <button type="button" class="qa-tile" data-jump="rewards">
+            <strong>Redeem ₹ Vouchers</strong>
+            <span>1 pt = ₹1 instant off</span>
+          </button>
+          <button type="button" class="qa-tile" data-jump="earn">
+            <strong>Earn Extra Points</strong>
+            <span>Reviews, Refer &amp; Dates</span>
+          </button>
+        </div>
+
+        <div class="card anim-in delay-3">
+          <div class="card-title">Membership Tiers</div>
+          <p class="muted">Upgrade automatically as your points grow to earn more per ₹100 spent.</p>
+          <div class="tier-grid" id="tierLadder"></div>
+        </div>
       </div>
 
-      <!-- Tab: Refer -->
-      <div class="tab-pane stack hidden" data-pane="refer">
-        <section class="card stack">
-          <div class="eyebrow" style="color:var(--gold)">Invite Friends</div>
-          <h2 style="font-size:22px;">Share &amp; Earn +200 Pts</h2>
-          <p class="muted">When a friend joins with your code and completes their first order, <strong>both of you earn +200 reward points</strong>.</p>
+      <!-- TAB 2: REWARDS (1:1) -->
+      <div class="tab-pane hidden" data-pane="rewards" style="display:grid; gap:14px;">
+        <div class="card anim-in">
+          <div class="card-title">Redeem Rewards (1 pt = ₹1)</div>
+          <p class="muted">Tap any voucher below to generate a verified code and redeem on WhatsApp or in showroom.</p>
+        </div>
+        <div class="clause-box">
+          Reminder: Orders redeemed with <strong>referral points</strong> cannot be combined with any further discount.
+        </div>
+        <div class="perk-list" id="perksList"></div>
+      </div>
+
+      <!-- TAB 3: EARN (Refer, Social Reviews, Birthday & Anniversary) -->
+      <div class="tab-pane hidden" data-pane="earn" style="display:grid; gap:14px;">
+        <div class="card anim-in" style="display:grid; gap:11px;">
+          <div class="card-title">Refer a New Customer (+50 pts)</div>
+          <p class="muted">Share your code with friends who have <strong>never ordered before</strong>. Once their 1st order completes, <strong>you earn +50 pts (₹50)</strong>.</p>
           <div class="ref-box">
-            <span class="ref-code" id="wRefCode">RITU-0000</span>
-            <button type="button" class="perk-btn" id="copyRefBtn">Copy</button>
+            <div>
+              <div class="muted" style="font-size:10.5px;font-weight:700;">YOUR REFERRAL CODE</div>
+              <div class="ref-code" id="wRefCode">RITU-0000</div>
+            </div>
+            <button type="button" id="copyRefBtn" class="pill-btn">Copy</button>
           </div>
-          <button type="button" class="btn btn-wa" id="shareWaBtn">Share Invite Link on WhatsApp</button>
-          <button type="button" class="btn btn-ghost" id="claimRefBtn">Notify Showroom of Friend's Order</button>
-        </section>
+          <button type="button" id="shareRefBtn" class="btn btn-wa">Share Referral on WhatsApp</button>
+          <div class="clause-box">
+            Only <strong>new customers</strong> can apply a code. Benefit goes to the <strong>referrer only</strong>. No further discount allowed when using referral points.
+          </div>
+        </div>
+
+        <div class="card anim-in delay-1" style="display:grid; gap:10px;">
+          <div class="card-title">Social &amp; Google Reviews (+25 pts)</div>
+          <p class="muted">Leave a genuine review or tag us online and claim <strong>+25 pts (₹25)</strong> per verified review.</p>
+          <div class="perk-card">
+            <div>
+              <div class="perk-title">Google Review</div>
+              <div class="perk-desc">Post a review on Google Maps &amp; send screenshot</div>
+            </div>
+            <button type="button" class="perk-btn" data-review="Google Review">+25 pts</button>
+          </div>
+          <div class="perk-card">
+            <div>
+              <div class="perk-title">Instagram Review / Story</div>
+              <div class="perk-desc">Share a post, story or reel tagging Ritu Textiles</div>
+            </div>
+            <button type="button" class="perk-btn" data-review="Instagram Review / Story">+25 pts</button>
+          </div>
+        </div>
+
+        <div class="card anim-in delay-2" style="display:grid; gap:11px;">
+          <div class="card-title">Birthday &amp; Anniversary (+100 pts)</div>
+          <p class="muted">Save your dates once to unlock <strong>+100 pts (₹100)</strong> on your birthday and <strong>+100 pts (₹100)</strong> on your anniversary every year.</p>
+          <div class="row-2">
+            <div>
+              <label for="profDob">Date of Birth</label>
+              <input id="profDob" type="date" class="field" />
+            </div>
+            <div>
+              <label for="profAnniv">Anniversary Date</label>
+              <input id="profAnniv" type="date" class="field" />
+            </div>
+          </div>
+          <button type="button" id="saveDatesBtn" class="btn btn-burg">Save Special Dates</button>
+        </div>
       </div>
 
-      <!-- Tab: Rewards -->
-      <div class="tab-pane stack hidden" data-pane="rewards">
-        <section class="card stack">
-          <div>
-            <div class="eyebrow" style="color:var(--gold)">Unlock Perks</div>
-            <h2 style="font-size:22px; margin-top:2px;">Redeem Rewards</h2>
-            <p class="muted" style="margin-top:4px;">Tap any reward below to generate a unique voucher code and claim it directly on WhatsApp.</p>
-          </div>
-          <div class="stack" id="perksList"></div>
-        </section>
-      </div>
-
-      <!-- Tab: History -->
-      <div class="tab-pane stack hidden" data-pane="history">
-        <section class="card stack">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h2 style="font-size:21px;">Points History</h2>
-            <span class="muted" id="wPhoneLabel" style="font-size:11.5px;"></span>
+      <!-- TAB 4: ACTIVITY -->
+      <div class="tab-pane hidden" data-pane="activity" style="display:grid; gap:12px;">
+        <div class="card anim-in" style="display:grid; gap:10px;">
+          <div class="card-title">Points History</div>
+          <div class="chip-row" id="catFilters">
+            <button type="button" class="chip active" data-cat="all">All</button>
+            <button type="button" class="chip" data-cat="bill">Bills</button>
+            <button type="button" class="chip" data-cat="referral">Referrals</button>
+            <button type="button" class="chip" data-cat="review">Reviews</button>
+            <button type="button" class="chip" data-cat="birthday">Dates</button>
+            <button type="button" class="chip" data-cat="redeem">Redeemed</button>
           </div>
           <div id="txList"></div>
-        </section>
+        </div>
       </div>
-
-      <p class="muted" style="text-align:center; font-size:11.5px; padding-bottom:6px;">
-        Ritu Textiles · A-4, Shastri Nagar Road, Shastri Nagar, Jaipur
-      </p>
-    </div>
+    </section>
   </main>
 
-  <nav class="bottom-nav hidden" id="bottomNav" aria-label="Wallet Navigation">
-    <button type="button" class="nav-btn active" data-tab="home"><span class="nav-ico">◈</span>Wallet</button>
-    <button type="button" class="nav-btn" data-tab="refer"><span class="nav-ico">✦</span>Refer</button>
-    <button type="button" class="nav-btn" data-tab="rewards"><span class="nav-ico">◇</span>Rewards</button>
-    <button type="button" class="nav-btn" data-tab="history"><span class="nav-ico">≡</span>History</button>
+  <nav class="bottom-nav hidden" id="bottomNav">
+    <button type="button" class="nav-btn active" data-tab="wallet"><span class="nav-ic">◈</span>Wallet</button>
+    <button type="button" class="nav-btn" data-tab="rewards"><span class="nav-ic">✦</span>Rewards</button>
+    <button type="button" class="nav-btn" data-tab="earn"><span class="nav-ic">⊕</span>Earn</button>
+    <button type="button" class="nav-btn" data-tab="activity"><span class="nav-ic">≡</span>Activity</button>
   </nav>
 
-  <div class="toast" id="toast"></div>
+  <div id="toast" class="toast"></div>
 
   <script>
     (function () {
@@ -320,57 +573,164 @@
       const WA_NUMBER = '916350431733';
       const STORE_KEY = 'ritu_loyalty_wallets_v1';
       const ACTIVE_KEY = 'ritu_loyalty_active_phone';
-      const PERKS = [
-        { id: 'off100', cost: 1000, title: '₹100 Off Voucher', desc: 'Min. order ₹2,000 · Pure Cotton Bedsheets' },
-        { id: 'ship', cost: 2000, title: 'Free Pan-India Shipping', desc: 'Min. order ₹2,500 · Standard parcel delivery' },
-        { id: 'off275', cost: 3000, title: '₹275 Off Bedsheet / Diwan', desc: 'Min. order ₹4,500 · Single, Queen or King' },
-        { id: 'off500', cost: 5000, title: '₹500 Off Bedsheet / Dohar', desc: 'Min. order ₹7,000 · Mix & match any size' },
-        { id: 'razai', cost: 8000, title: '₹900 Off Jaipuri Razai', desc: 'Valid on any winter cotton quilt (600g / 1.2kg / 2kg)' }
+      let activeCat = 'all';
+
+      const TIERS = [
+        { name: 'Bronze', min: 0, max: 999, rate: 1, desc: '0 – 999 pts' },
+        { name: 'Silver', min: 1000, max: 2999, rate: 1.5, desc: '1,000 – 2,999 pts' },
+        { name: 'Gold', min: 3000, max: 6999, rate: 2, desc: '3,000 – 6,999 pts' },
+        { name: 'Royal', min: 7000, max: Infinity, rate: 3, desc: '7,000+ pts' }
       ];
 
+      const PERKS = [
+        { id: 'off100', cost: 100, title: '₹100 Off Voucher', desc: '1:1 value · Min. order ₹1,000' },
+        { id: 'ship', cost: 250, title: '₹250 Off / Free Shipping', desc: 'Pan-India parcel or direct discount · Min. ₹2,000' },
+        { id: 'off500', cost: 500, title: '₹500 Off Bedsheet / Diwan', desc: 'Single, Queen or King cotton set · Min. ₹3,500' },
+        { id: 'off1000', cost: 1000, title: '₹1,000 Off Double / Dohar', desc: 'Mix & match cotton sheets or dohars · Min. ₹6,000' },
+        { id: 'razai', cost: 1500, title: '₹1,500 Off Jaipuri Razai', desc: 'Valid on cotton-filled quilts (600g / 1.2kg / 2kg)' },
+        { id: 'gift2000', cost: 2000, title: '₹2,000 Family Gift Voucher', desc: 'Shareable showroom or WhatsApp order credit' }
+      ];
+
+      const getTier = (pts) => {
+        const p = Number(pts) || 0;
+        if (p >= 7000) return { ...TIERS[3], next: null, pct: 100 };
+        if (p >= 3000) return { ...TIERS[2], next: TIERS[3], pct: Math.round(((p - 3000) / 4000) * 100) };
+        if (p >= 1000) return { ...TIERS[1], next: TIERS[2], pct: Math.round(((p - 1000) / 2000) * 100) };
+        return { ...TIERS[0], next: TIERS[1], pct: Math.round((p / 1000) * 100) };
+      };
+
+      const todayStr = () => new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const loadAll = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch { return {}; } };
+      const saveAll = (all) => { try { localStorage.setItem(STORE_KEY, JSON.stringify(all)); } catch {} };
       const toast = (msg) => {
         const el = document.getElementById('toast');
         el.textContent = msg; el.classList.add('show');
-        clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2500);
+        clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2700);
       };
-      const loadAll = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch { return {}; } };
-      const saveAll = (all) => { try { localStorage.setItem(STORE_KEY, JSON.stringify(all)); } catch {} };
-      const genCode = (phone) => 'RITU-' + phone.slice(-4);
-      const today = () => new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-      const tierInfo = (pts) => {
-        if (pts >= 5000) return { name: 'Jaipur Royal', pct: 100, next: 'Top tier unlocked!' };
-        if (pts >= 2000) return { name: 'Gold Member', pct: Math.min(100, Math.round(((pts - 2000) / 3000) * 100)), next: `${(5000 - pts).toLocaleString('en-IN')} pts to Jaipur Royal` };
-        return { name: 'Silver Member', pct: Math.min(100, Math.round((pts / 2000) * 100)), next: `${(2000 - pts).toLocaleString('en-IN')} pts to Gold Member` };
-      };
+
+      // Smooth count-up animation
+      function animateCount(el, target) {
+        const end = Number(target) || 0;
+        const start = Number(el.dataset.cur || 0);
+        el.dataset.cur = end;
+        if (start === end) { el.textContent = end.toLocaleString('en-IN'); return; }
+        const t0 = performance.now();
+        const dur = 480;
+        const step = (now) => {
+          const k = Math.min(1, (now - t0) / dur);
+          const ease = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(start + (end - start) * ease).toLocaleString('en-IN');
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+
+      // Celebratory gold confetti burst
+      function burstConfetti() {
+        const cv = document.getElementById('confettiCanvas');
+        const ctx = cv.getContext('2d');
+        cv.width = window.innerWidth; cv.height = window.innerHeight;
+        const cols = ['#f2d680', '#d4af37', '#8b1d3d', '#34d399', '#fffaf0'];
+        const parts = Array.from({ length: 48 }, () => ({
+          x: cv.width / 2, y: cv.height * 0.36,
+          vx: (Math.random() - 0.5) * 10, vy: -Math.random() * 8 - 3,
+          sz: Math.random() * 6 + 4, col: cols[Math.floor(Math.random() * cols.length)],
+          life: 1
+        }));
+        const tick = () => {
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          let alive = false;
+          parts.forEach(p => {
+            p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.life -= 0.018;
+            if (p.life > 0) {
+              alive = true;
+              ctx.globalAlpha = p.life;
+              ctx.fillStyle = p.col;
+              ctx.fillRect(p.x, p.y, p.sz, p.sz * 0.65);
+            }
+          });
+          ctx.globalAlpha = 1;
+          if (alive) requestAnimationFrame(tick);
+          else ctx.clearRect(0, 0, cv.width, cv.height);
+        };
+        requestAnimationFrame(tick);
+      }
+
+      function updateCycleBar() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const start = new Date(y, 0, 1);
+        const end = new Date(y, 11, 31, 23, 59, 59);
+        const pct = Math.min(100, Math.max(0, ((now - start) / (end - start)) * 100));
+        const left = Math.max(0, Math.ceil((end - now) / 86400000));
+        document.getElementById('valYear').textContent = y;
+        document.getElementById('valDaysLeft').textContent = `${left} days left`;
+        document.getElementById('valFill').style.width = `${pct.toFixed(1)}%`;
+      }
 
       function switchTab(tab) {
         document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('hidden', p.dataset.pane !== tab));
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
       document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-      document.getElementById('quickRewardsBtn').addEventListener('click', () => switchTab('rewards'));
-      document.getElementById('quickShareBtn').addEventListener('click', () => document.getElementById('shareWaBtn').click());
+      document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.jump)));
+      document.getElementById('brandHomeLink').addEventListener('click', (e) => {
+        if (localStorage.getItem(ACTIVE_KEY)) { e.preventDefault(); switchTab('wallet'); }
+      });
 
-      function renderWallet(phone) {
+      function renderTx(w) {
+        const list = (w.tx || []).filter(t => {
+          if (activeCat === 'all') return true;
+          if (activeCat === 'birthday') return t.cat === 'birthday' || t.cat === 'anniversary';
+          return t.cat === activeCat;
+        });
+        document.getElementById('txList').innerHTML = list.length
+          ? list.map(t => `
+              <div class="tx-row">
+                <div>
+                  <div style="font-weight:700;">${t.title}</div>
+                  <div class="muted" style="font-size:11px;">${t.date || ''}</div>
+                </div>
+                <div class="${Number(t.delta) >= 0 ? 'tx-plus' : 'tx-minus'} tabular">
+                  ${Number(t.delta) >= 0 ? '+' : ''}${Number(t.delta).toLocaleString('en-IN')} pts
+                </div>
+              </div>
+            `).join('')
+          : '<div class="muted" style="text-align:center;padding:20px;">No entries in this category yet.</div>';
+      }
+
+      function renderWallet(phone, syncText) {
         const all = loadAll();
         const w = all[phone];
         const loggedIn = !!w;
-        document.getElementById('loginCard').classList.toggle('hidden', loggedIn);
+        document.getElementById('loginView').classList.toggle('hidden', loggedIn);
         document.getElementById('walletView').classList.toggle('hidden', !loggedIn);
         document.getElementById('bottomNav').classList.toggle('hidden', !loggedIn);
         if (!w) return;
 
+        const pts = Number(w.points) || 0;
+        const ti = getTier(pts);
         document.getElementById('wName').textContent = w.name;
-        document.getElementById('wMemberId').textContent = '+91 ' + phone;
-        document.getElementById('wPoints').textContent = Number(w.points || 0).toLocaleString('en-IN');
-        document.getElementById('wRefCode').textContent = w.code;
-        document.getElementById('wPhoneLabel').textContent = '+91 ' + phone;
-
-        const ti = tierInfo(Number(w.points || 0));
-        document.getElementById('wTier').textContent = '◆ ' + ti.name;
+        document.getElementById('wPhone').textContent = '+91 ' + phone;
+        animateCount(document.getElementById('wPointsNum'), pts);
+        animateCount(document.getElementById('wRupeeVal'), pts);
+        document.getElementById('wTierBadge').textContent = '◆ ' + ti.name;
         document.getElementById('wProgFill').style.width = ti.pct + '%';
-        document.getElementById('wProgLabel').textContent = ti.next;
-        document.getElementById('wProgPct').textContent = ti.pct + '%';
+        document.getElementById('wProgLabel').textContent = ti.next ? `${(ti.next.min - pts).toLocaleString('en-IN')} pts to ${ti.next.name}` : 'Top Royal tier unlocked';
+        document.getElementById('wRateLabel').textContent = `${ti.rate} pt / ₹100`;
+        document.getElementById('wRefCode').textContent = w.code || ('RITU-' + phone.slice(-4));
+        document.getElementById('profDob').value = w.dob || '';
+        document.getElementById('profAnniv').value = w.anniv || '';
+        if (syncText) document.getElementById('wSyncStatus').textContent = syncText;
+
+        document.getElementById('tierLadder').innerHTML = TIERS.map(t => `
+          <div class="tier-box ${t.name === ti.name ? 'current' : ''}">
+            <div class="tier-name">${t.name}</div>
+            <div class="tier-rate tabular">${t.rate} pt / ₹100</div>
+            <div class="tier-req">${t.desc}</div>
+          </div>
+        `).join('');
 
         document.getElementById('perksList').innerHTML = PERKS.map(p => `
           <div class="perk-card">
@@ -378,20 +738,19 @@
               <div class="perk-title">${p.title}</div>
               <div class="perk-desc">${p.desc}</div>
             </div>
-            <button type="button" class="perk-btn" data-perk="${p.id}" ${w.points < p.cost ? 'disabled' : ''}>${p.cost.toLocaleString('en-IN')} pts</button>
+            <button type="button" class="perk-btn tabular" data-perk="${p.id}" ${pts < p.cost ? 'disabled' : ''}>${p.cost.toLocaleString('en-IN')} pts</button>
           </div>
         `).join('');
 
         document.querySelectorAll('[data-perk]').forEach(btn => {
           btn.addEventListener('click', async () => {
             const perk = PERKS.find(x => x.id === btn.dataset.perk);
-            if (!perk || w.points < perk.cost) return;
+            if (!perk || (Number(w.points) || 0) < perk.cost) return;
             btn.disabled = true; btn.textContent = '…';
             let vCode = '';
             try {
               const res = await fetch(`${API_BASE}/redeem`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ phone, perkId: perk.id })
               });
               const data = await res.json().catch(() => ({}));
@@ -405,75 +764,99 @@
               }
             } catch {}
             if (!vCode) {
-              vCode = 'RW-' + perk.cost + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+              vCode = 'RT-' + perk.cost + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
               w.points -= perk.cost;
-              w.tx.unshift({ title: `Redeemed: ${perk.title} (${vCode})`, delta: -perk.cost, date: today() });
+              if (!Array.isArray(w.tx)) w.tx = [];
+              w.tx.unshift({ title: `Redeemed: ${perk.title} (${vCode} · 1 pt = ₹1)`, delta: -perk.cost, cat: 'redeem', date: todayStr() });
             }
             saveAll(all);
-            renderWallet(phone);
-            const msg = `Hi Ritu Textiles! I want to redeem my loyalty voucher:\n• Member: ${all[phone].name} (+91 ${phone})\n• Voucher: ${vCode} (${perk.title})`;
+            burstConfetti();
+            renderWallet(phone, 'Synced just now');
+            const msg = `Hi Ritu Textiles! I want to redeem my reward voucher:\n• Member: ${all[phone].name} (+91 ${phone})\n• Voucher: ${vCode} (${perk.title}, 1 pt = ₹1)\n• Note: No further discount if referral points are used.`;
             window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-            toast('Voucher ' + vCode + ' ready!');
+            toast('Voucher ' + vCode + ' unlocked!');
           });
         });
 
-        document.getElementById('txList').innerHTML = (w.tx && w.tx.length)
-          ? w.tx.map(t => `
-              <div class="tx-row">
-                <div>
-                  <div style="font-weight:700;">${t.title}</div>
-                  <div class="muted" style="font-size:11px;">${t.date}</div>
-                </div>
-                <div class="${t.delta >= 0 ? 'tx-plus' : 'tx-minus'}">${t.delta >= 0 ? '+' : ''}${Number(t.delta).toLocaleString('en-IN')} pts</div>
-              </div>
-            `).join('')
-          : '<div class="muted" style="text-align:center; padding:18px;">No activity yet.</div>';
+        renderTx(w);
+        updateCycleBar();
       }
+
+      document.querySelectorAll('#catFilters .chip').forEach(btn => btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('#catFilters .chip').forEach(c => c.classList.toggle('active', c === btn));
+        const phone = localStorage.getItem(ACTIVE_KEY) || '';
+        const w = loadAll()[phone];
+        if (w) renderTx(w);
+      }));
 
       document.getElementById('loginForm').addEventListener('submit', async e => {
         e.preventDefault();
         const phone = document.getElementById('phoneInput').value.replace(/\D/g, '').slice(-10);
         const name = document.getElementById('nameInput').value.trim();
+        const dob = document.getElementById('dobInput').value;
+        const anniv = document.getElementById('annivInput').value;
         const refBy = document.getElementById('refByInput').value.trim().toUpperCase();
-        if (phone.length !== 10 || !name) { toast('Enter a valid 10-digit phone and name.'); return; }
+        if (phone.length !== 10 || !name) { toast('Enter a valid 10-digit mobile number and name.'); return; }
+        const btn = document.getElementById('loginBtn');
+        btn.disabled = true; btn.textContent = 'Opening Wallet…';
         const all = loadAll();
         let synced = false, isNew = false;
         try {
           const res = await fetch(`${API_BASE}/wallet`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ phone, name, referredBy: refBy })
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone, name, referredBy: refBy, dob, anniv })
           });
           const data = await res.json().catch(() => ({}));
           if (res.ok && data.ok && data.wallet) {
-            all[phone] = data.wallet;
-            synced = true;
-            isNew = !!data.isNew;
-            saveAll(all);
+            all[phone] = data.wallet; synced = true; isNew = !!data.isNew; saveAll(all);
           }
         } catch {}
+        btn.disabled = false; btn.textContent = 'Open My Wallet';
         if (!synced) {
           if (!all[phone]) {
-            const tx = [{ title: 'Welcome Bonus — Heritage Club', delta: 100, date: today() }];
-            all[phone] = { name, phone, code: genCode(phone), points: 100, referredBy: refBy && refBy !== genCode(phone) ? refBy : '', tx };
-            if (all[phone].referredBy) {
-              tx.unshift({ title: `Referral recorded (${all[phone].referredBy} — +200 pts on 1st order)`, delta: 0, date: today() });
-            }
+            const code = 'RITU-' + phone.slice(-4);
+            const tx = [{ title: 'Welcome Bonus — Bronze Member', delta: 50, cat: 'welcome', date: todayStr() }];
+            const ref = refBy && refBy !== code ? refBy : '';
+            if (ref) tx.unshift({ title: `New customer referral (${ref} — +50 pts goes to referrer only)`, delta: 0, cat: 'referral', date: todayStr() });
+            all[phone] = { name, phone, code, points: 50, referredBy: ref, dob, anniv, cycleYear: new Date().getFullYear(), tx };
             isNew = true;
           } else {
             all[phone].name = name;
+            if (dob && !all[phone].dob) all[phone].dob = dob;
+            if (anniv && !all[phone].anniv) all[phone].anniv = anniv;
           }
           saveAll(all);
         }
-        toast(isNew ? 'Welcome! +100 Welcome Pts added.' : `Welcome back, ${all[phone].name}!`);
         localStorage.setItem(ACTIVE_KEY, phone);
-        renderWallet(phone);
+        if (isNew) burstConfetti();
+        toast(isNew ? 'Welcome! +50 Welcome Pts (₹50) added.' : `Welcome back, ${all[phone].name}!`);
+        renderWallet(phone, synced ? 'Cloud synced' : 'Saved offline');
       });
 
-      document.getElementById('logoutBtn').addEventListener('click', () => {
-        localStorage.removeItem(ACTIVE_KEY);
-        renderWallet('');
+      document.getElementById('saveDatesBtn').addEventListener('click', async () => {
+        const phone = localStorage.getItem(ACTIVE_KEY) || '';
+        const all = loadAll(); if (!all[phone]) return;
+        const dob = document.getElementById('profDob').value;
+        const anniv = document.getElementById('profAnniv').value;
+        all[phone].dob = dob; all[phone].anniv = anniv; saveAll(all);
+        try {
+          const res = await fetch(`${API_BASE}/profile`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone, dob, anniv })
+          });
+          if (res.ok) toast('Special dates saved & synced!');
+          else toast('Saved locally!');
+        } catch { toast('Saved locally!'); }
       });
+
+      document.querySelectorAll('[data-review]').forEach(btn => btn.addEventListener('click', () => {
+        const phone = localStorage.getItem(ACTIVE_KEY) || '';
+        const w = loadAll()[phone]; if (!w) return;
+        const platform = btn.dataset.review;
+        const msg = `Hi Ritu Textiles! I left a *${platform}* and would like to claim *+25 reward points (₹25)*.\n• Member: ${w.name} (+91 ${phone})\n• Attaching screenshot / link below!`;
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      }));
 
       document.getElementById('copyRefBtn').addEventListener('click', () => {
         const code = document.getElementById('wRefCode').textContent;
@@ -481,21 +864,16 @@
         toast('Copied ' + code + '!');
       });
 
-      document.getElementById('shareWaBtn').addEventListener('click', () => {
+      document.getElementById('shareRefBtn').addEventListener('click', () => {
         const phone = localStorage.getItem(ACTIVE_KEY) || '';
-        const w = loadAll()[phone];
-        if (!w) return;
-        const link = location.origin + location.pathname + '?ref=' + encodeURIComponent(w.code);
-        const msg = `Shop pure Jaipur cotton bedsheets & razais at Ritu Textiles!\nUse my referral code *${w.code}* and we both earn *+200 reward points* after your first order!\n${link}`;
+        const w = loadAll()[phone]; if (!w) return;
+        const msg = `Shop pure Jaipur cotton bedsheets & razais at *Ritu Textiles*!\nJoin Ritu Rewards with my referral code *${w.code}* (new customers only):\nhttps://ritutextiles.in/wallet/install/`;
         window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       });
 
-      document.getElementById('claimRefBtn').addEventListener('click', () => {
-        const phone = localStorage.getItem(ACTIVE_KEY) || '';
-        const w = loadAll()[phone];
-        if (!w) return;
-        const msg = `Hi Ritu Textiles! Please credit referral points for my friend's completed order.\n• Member: ${w.name} (+91 ${phone})\n• Referral Code: ${w.code}`;
-        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem(ACTIVE_KEY);
+        renderWallet('');
       });
 
       const themeBtn = document.getElementById('themeBtn');
@@ -518,18 +896,16 @@
 
       const active = localStorage.getItem(ACTIVE_KEY) || '';
       if (active) {
-        renderWallet(active);
+        renderWallet(active, 'Checking cloud…');
         fetch(`${API_BASE}/wallet?phone=${encodeURIComponent(active)}`)
           .then(r => r.ok ? r.json() : null)
           .then(d => {
             if (d && d.ok && d.wallet) {
-              const all = loadAll();
-              all[active] = d.wallet;
-              saveAll(all);
-              renderWallet(active);
+              const all = loadAll(); all[active] = d.wallet; saveAll(all);
+              renderWallet(active, 'Cloud synced');
             }
           })
-          .catch(() => {});
+          .catch(() => renderWallet(active, 'Offline mode'));
       }
     })();
   </script>

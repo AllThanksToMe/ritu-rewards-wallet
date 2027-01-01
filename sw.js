@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ritu-rewards-v5';
+const CACHE_NAME = 'ritu-rewards-v6';
 const ASSETS = ['./', './index.html', './admin/', './admin/index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
