@@ -3,93 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f131c" />
-  <title>Staff Points Admin — Ritu Textiles Rewards</title>
+  <meta name="theme-color" content="#0b0e14" />
+  <title>Staff Points Admin — Ritu Rewards</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0e14;
-      --card: #131823;
-      --subtle: #1b2232;
-      --line: #283247;
-      --ink: #f4f6fa;
-      --muted: #94a3b8;
-      --gold: #d4af37;
-      --ok: #34d399;
-      --bad: #f87171;
+      --bg: #0b0e14; --card: #131823; --subtle: #1b2232; --line: #283247;
+      --ink: #f4f6fa; --muted: #94a3b8; --gold: #d4af37; --ok: #34d399; --bad: #f87171;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-      padding-bottom: 48px;
-    }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; padding-bottom: 48px; }
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 20px;
-      background: var(--card);
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 18px; background: var(--card); border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 20;
     }
     .brand { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 800; color: #fff; text-decoration: none; }
-    .brand span { color: var(--gold); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-left: 8px; }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 20px 16px; display: grid; gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+    .brand span { color: var(--gold); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; margin-left: 8px; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 18px 14px; display: grid; gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 18px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .stat-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
     .stat-val { font-size: 28px; font-weight: 800; margin-top: 4px; color: var(--gold); font-variant-numeric: tabular-nums; }
     .field {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      background: var(--subtle);
-      color: var(--ink);
-      font-size: 13.5px;
-      font-family: inherit;
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--subtle); color: var(--ink); font-size: 13.5px; font-family: inherit;
     }
     .btn {
-      padding: 10px 14px;
-      border-radius: 9px;
-      border: none;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      font-family: inherit;
-      white-space: nowrap;
+      padding: 10px 14px; border-radius: 10px; border: none; font-weight: 800;
+      font-size: 13px; cursor: pointer; font-family: inherit; white-space: nowrap;
     }
     .btn-gold { background: var(--gold); color: #0b0e14; }
+    .btn-wa { background: #15803d; color: #fff; }
     .btn-ghost { background: var(--subtle); color: var(--ink); border: 1px solid var(--line); }
-    .btn-danger { background: rgba(248,113,113,0.14); color: var(--bad); border: 1px solid rgba(248,113,113,0.35); }
     .row-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; align-items: end; }
     label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid var(--line); background: var(--subtle); color: var(--ink); cursor: pointer;
+    }
+    .chip.active, .chip:hover { border-color: var(--gold); color: #fde68a; }
+    .preview-box {
+      background: rgba(212,175,55,0.1); border: 1px dashed rgba(212,175,55,0.45);
+      border-radius: 10px; padding: 10px 13px; font-size: 13px; font-weight: 700; color: #fde68a;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
-    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    th { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
     .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(212,175,55,0.14); color: #fde68a; border: 1px solid rgba(212,175,55,0.35); }
     .hidden { display: none !important; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pin-box { max-width: 340px; margin: 72px auto; text-align: center; display: grid; gap: 12px; }
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: #1e293b; color: #fff; border: 1px solid var(--gold);
-      padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
       opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60;
     }
     .toast.show { opacity: 1; }
-    .pin-box { max-width: 340px; margin: 72px auto; text-align: center; display: grid; gap: 12px; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .bill-banner {
+      background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.4);
+      color: #6ee7b7; border-radius: 10px; padding: 9px 12px; font-size: 12.5px; font-weight: 700;
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../">Ritu Textiles <span>Rewards Admin</span></a>
+    <a class="brand" href="../">Ritu Rewards <span>Staff Admin</span></a>
     <div class="actions">
       <a href="../" class="btn btn-ghost" style="text-decoration:none">Customer Wallet</a>
       <button type="button" id="lockBtn" class="btn btn-ghost hidden">Lock</button>
@@ -98,77 +82,72 @@
 
   <main class="wrap">
     <section class="card pin-box" id="pinGate">
-      <h2 style="font-family:'Playfair Display',Georgia,serif; font-size:24px;">Staff PIN Login</h2>
-      <p style="font-size:12.5px; color:var(--muted);">Enter your showroom PIN to credit bill points or redeem customer vouchers. Default PIN: <strong>1234</strong></p>
-      <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Enter PIN" class="field" style="text-align:center; font-size:18px; letter-spacing:0.2em;" />
+      <h2 style="font-family:'Playfair Display',Georgia,serif; font-size:25px;">Staff PIN Login</h2>
+      <p style="font-size:12.5px; color:var(--muted);">Transfer points from Billing App bills, notify customers on WhatsApp, or verify vouchers. Default PIN: <strong>1234</strong></p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Enter PIN" class="field" style="text-align:center; font-size:18px; letter-spacing:0.22em;" />
       <button type="button" id="unlockBtn" class="btn btn-gold">Unlock Admin</button>
     </section>
 
-    <div id="adminApp" class="hidden" style="display:grid; gap:16px;">
+    <div id="adminApp" class="hidden" style="display:grid; gap:14px;">
       <section class="stats">
         <div class="card"><div class="stat-label">Total Members</div><div class="stat-val" id="stMembers">0</div></div>
-        <div class="card"><div class="stat-label">Active Points Balance</div><div class="stat-val" id="stBalance">0</div></div>
-        <div class="card"><div class="stat-label">Total Points Issued</div><div class="stat-val" id="stIssued">0</div></div>
-        <div class="card"><div class="stat-label">Total Redeemed</div><div class="stat-val" id="stRedeemed">0</div></div>
+        <div class="card"><div class="stat-label">Active Balance</div><div class="stat-val" id="stBalance">0</div></div>
+        <div class="card"><div class="stat-label">Points Issued</div><div class="stat-val" id="stIssued">0</div></div>
+        <div class="card"><div class="stat-label">Redeemed</div><div class="stat-val" id="stRedeemed">0</div></div>
       </section>
 
       <section class="card" style="display:grid; gap:12px;">
-        <h3 style="font-family:'Playfair Display',Georgia,serif; font-size:20px;">Credit Points from Bill / Manual Adjust</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-family:'Playfair Display',Georgia,serif; font-size:21px;">Transfer Points from Billing App</h3>
+          <span style="font-size:11.5px; color:var(--muted);">Rate: <strong>1 pt / ₹100</strong> · Tiers: Gold 2,000 / Royal 5,000</span>
+        </div>
+        <div id="billImportBanner" class="bill-banner hidden"></div>
         <div class="row-grid">
-          <div>
-            <label for="mPhone">Customer 10-digit Phone</label>
-            <input id="mPhone" class="field" maxlength="10" placeholder="9876543210" />
-          </div>
-          <div>
-            <label for="mName">Name (if new member)</label>
-            <input id="mName" class="field" maxlength="40" placeholder="Meera Sharma" />
-          </div>
-          <div>
-            <label for="mBill">Bill Amount (₹) — 5 pts / ₹100</label>
-            <input id="mBill" type="number" min="0" class="field" placeholder="e.g. 2400" />
-          </div>
-          <div>
-            <label for="mManual">Or Manual Pts (+ / -)</label>
-            <input id="mManual" type="number" class="field" placeholder="e.g. 150 or -100" />
-          </div>
+          <div><label for="mPhone">Customer Phone (10 digits)</label><input id="mPhone" class="field" inputmode="numeric" maxlength="10" placeholder="9876543210" /></div>
+          <div><label for="mName">Customer Name</label><input id="mName" class="field" maxlength="40" placeholder="Meera Sharma" /></div>
+          <div><label for="mBill">Bill Amount (₹)</label><input id="mBill" type="number" min="0" class="field" placeholder="e.g. 5000" /></div>
+          <div><label for="mManual">Or Manual Pts (+ / -)</label><input id="mManual" type="number" class="field" placeholder="e.g. 100 or -1000" /></div>
+        </div>
+        <div class="chips" aria-label="Quick bill amounts">
+          <span style="font-size:11px; color:var(--muted); align-self:center; margin-right:4px;">Quick Bill:</span>
+          <button type="button" class="chip" data-bill="1500">₹1,500</button>
+          <button type="button" class="chip" data-bill="3000">₹3,000</button>
+          <button type="button" class="chip" data-bill="5000">₹5,000</button>
+          <button type="button" class="chip" data-bill="10000">₹10,000</button>
+          <button type="button" class="chip" data-bill="25000">₹25,000</button>
         </div>
         <div class="row-grid">
-          <div style="grid-column: span 2;">
-            <label for="mNote">Note / Bill # / Voucher Code</label>
-            <input id="mNote" class="field" placeholder="e.g. Bill #1042 or Redeemed RW-100-AB12" />
-          </div>
+          <div style="grid-column: span 2;"><label for="mNote">Bill # / Voucher / Note</label><input id="mNote" class="field" placeholder="e.g. Bill #1042 or Redeemed RW-1000-AB12" /></div>
           <label style="display:flex; align-items:center; gap:8px; cursor:pointer; padding-bottom:10px; color:var(--ink);">
-            <input id="mVipBonus" type="checkbox" /> Double pts (VIP / Festival)
+            <input id="mVipBonus" type="checkbox" /> 2× Festival / VIP Bonus
           </label>
-          <button type="button" id="applyPtsBtn" class="btn btn-gold">Apply Points</button>
+          <button type="button" id="applyPtsBtn" class="btn btn-gold">Credit &amp; Save</button>
+        </div>
+        <div class="preview-box" id="previewBox">
+          <span id="previewText">Enter a bill amount or manual points to preview.</span>
+          <button type="button" id="sendLastWaBtn" class="btn btn-wa hidden" style="padding:7px 12px; font-size:12px;">Send WhatsApp Update</button>
         </div>
       </section>
 
       <section class="card" style="display:grid; gap:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <h3 style="font-family:'Playfair Display',Georgia,serif; font-size:20px;">Member Directory &amp; Leaderboard</h3>
+          <h3 style="font-family:'Playfair Display',Georgia,serif; font-size:21px;">Members &amp; Leaderboard</h3>
           <div class="actions">
-            <input id="searchBox" class="field" style="width:200px;" placeholder="Search phone/name/code..." />
-            <button type="button" id="exportCsvBtn" class="btn btn-ghost">Export CSV</button>
-            <button type="button" id="exportJsonBtn" class="btn btn-ghost">Export JSON</button>
-            <label class="btn btn-ghost" style="cursor:pointer; margin:0;">
-              Import JSON
-              <input id="importJsonInput" type="file" accept=".json" class="hidden" />
-            </label>
+            <input id="searchBox" class="field" style="width:190px;" placeholder="Search phone/name/code..." />
+            <button type="button" id="exportCsvBtn" class="btn btn-ghost">CSV</button>
+            <button type="button" id="exportJsonBtn" class="btn btn-ghost">Backup JSON</button>
+            <label class="btn btn-ghost" style="cursor:pointer; margin:0;">Import<input id="importJsonInput" type="file" accept=".json" class="hidden" /></label>
           </div>
+        </div>
+        <div class="chips" id="tierFilters">
+          <button type="button" class="chip active" data-tier="all">All</button>
+          <button type="button" class="chip" data-tier="Jaipur Royal">Jaipur Royal</button>
+          <button type="button" class="chip" data-tier="Gold">Gold</button>
+          <button type="button" class="chip" data-tier="Silver">Silver</button>
         </div>
         <div style="overflow-x:auto;">
           <table>
-            <thead>
-              <tr>
-                <th>Member</th>
-                <th>Phone</th>
-                <th>Code</th>
-                <th>Tier</th>
-                <th>Points</th>
-                <th>Action</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Member</th><th>Phone</th><th>Code</th><th>Tier</th><th>Points</th><th>Actions</th></tr></thead>
             <tbody id="memberRows"></tbody>
           </table>
         </div>
@@ -177,7 +156,7 @@
       <section class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
           <div style="font-weight:700; font-size:14px;">Change Staff PIN</div>
-          <div style="font-size:12px; color:var(--muted);">Stored locally on this showroom browser.</div>
+          <div style="font-size:12px; color:var(--muted);">Tip: Billing App can link directly to <code>/admin/?phone=...&amp;name=...&amp;bill=...&amp;billNo=...</code></div>
         </div>
         <div class="actions">
           <input id="newPinInput" type="password" inputmode="numeric" maxlength="8" class="field" style="width:140px;" placeholder="New PIN" />
@@ -194,6 +173,9 @@
       'use strict';
       const STORE_KEY = 'ritu_loyalty_wallets_v1';
       const PIN_KEY = 'ritu_loyalty_admin_pin';
+      let activeTier = 'all';
+      let lastTransfer = null;
+
       const today = () => new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
       const getPin = () => localStorage.getItem(PIN_KEY) || '1234';
       const loadAll = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch { return {}; } };
@@ -201,9 +183,38 @@
       const toast = (msg) => {
         const el = document.getElementById('toast');
         el.textContent = msg; el.classList.add('show');
-        clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2400);
+        clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2500);
       };
-      const tierOf = (pts) => pts >= 1500 ? 'Jaipur Royal' : pts >= 500 ? 'Gold' : 'Silver';
+      const tierOf = (pts) => pts >= 5000 ? 'Jaipur Royal' : pts >= 2000 ? 'Gold' : 'Silver';
+      const calcDelta = () => {
+        const manual = Number(document.getElementById('mManual').value) || 0;
+        if (manual !== 0) return manual;
+        const bill = Number(document.getElementById('mBill').value) || 0;
+        const vip = document.getElementById('mVipBonus').checked;
+        return Math.floor(bill / 100) * (vip ? 2 : 1);
+      };
+      const updatePreview = () => {
+        const d = calcDelta();
+        const pt = document.getElementById('previewText');
+        if (!d) { pt.textContent = 'Enter a bill amount or manual points to preview.'; return; }
+        const bill = Number(document.getElementById('mBill').value) || 0;
+        pt.textContent = d > 0
+          ? `Ready to credit +${d.toLocaleString('en-IN')} pts${bill > 0 ? ` (from ₹${bill.toLocaleString('en-IN')} bill)` : ''}`
+          : `Ready to deduct ${d.toLocaleString('en-IN')} pts`;
+      };
+      const sendWaFor = (w, delta, note) => {
+        const msg = [
+          `Hello ${w.name}! ✨`,
+          delta >= 0
+            ? `Thank you for shopping at *Ritu Textiles, Jaipur*! You earned *+${delta.toLocaleString('en-IN')} reward points*${note ? ` (${note})` : ''}.`
+            : `Your *Ritu Textiles* loyalty wallet was updated by *${delta.toLocaleString('en-IN')} pts*${note ? ` (${note})` : ''}.`,
+          `• Current Balance: *${Number(w.points).toLocaleString('en-IN')} pts*`,
+          `• Tier: *${tierOf(w.points)}*`,
+          `• Your Referral Code: *${w.code}* (share & earn +100 pts per friend order)`,
+          `Check your wallet: https://allthankstome.github.io/ritu-rewards-wallet/`
+        ].join('\n');
+        window.open(`https://wa.me/91${w.phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      };
 
       function render() {
         const all = loadAll();
@@ -213,8 +224,7 @@
           balance += Number(w.points) || 0;
           (w.tx || []).forEach(t => {
             const d = Number(t.delta) || 0;
-            if (d > 0) issued += d;
-            else redeemed += Math.abs(d);
+            if (d > 0) issued += d; else redeemed += Math.abs(d);
           });
         });
         document.getElementById('stMembers').textContent = list.length;
@@ -223,7 +233,11 @@
         document.getElementById('stRedeemed').textContent = redeemed.toLocaleString('en-IN');
 
         const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
-        const filtered = list.filter(w => !q || (w.name || '').toLowerCase().includes(q) || (w.phone || '').includes(q) || (w.code || '').toLowerCase().includes(q));
+        const filtered = list.filter(w => {
+          if (activeTier !== 'all' && tierOf(w.points) !== activeTier) return false;
+          if (!q) return true;
+          return (w.name || '').toLowerCase().includes(q) || (w.phone || '').includes(q) || (w.code || '').toLowerCase().includes(q);
+        });
         document.getElementById('memberRows').innerHTML = filtered.length
           ? filtered.map(w => `
               <tr>
@@ -232,21 +246,36 @@
                 <td><code>${w.code}</code></td>
                 <td><span class="pill">${tierOf(w.points)}</span></td>
                 <td style="font-weight:800; color:var(--gold);">${Number(w.points || 0).toLocaleString('en-IN')}</td>
-                <td><button type="button" class="btn btn-ghost" style="padding:5px 10px; font-size:11.5px;" data-pick="${w.phone}">Select</button></td>
+                <td class="actions">
+                  <button type="button" class="btn btn-ghost" style="padding:5px 9px; font-size:11px;" data-pick="${w.phone}">Select</button>
+                  <button type="button" class="btn btn-wa" style="padding:5px 9px; font-size:11px;" data-wa="${w.phone}">WA</button>
+                </td>
               </tr>
             `).join('')
-          : '<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px;">No members yet.</td></tr>';
+          : '<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px;">No matching members yet.</td></tr>';
 
-        document.querySelectorAll('[data-pick]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const w = all[btn.dataset.pick];
-            if (!w) return;
-            document.getElementById('mPhone').value = w.phone;
-            document.getElementById('mName').value = w.name;
-            document.getElementById('mBill').focus();
-          });
-        });
+        document.querySelectorAll('[data-pick]').forEach(btn => btn.addEventListener('click', () => {
+          const w = all[btn.dataset.pick]; if (!w) return;
+          document.getElementById('mPhone').value = w.phone;
+          document.getElementById('mName').value = w.name;
+          document.getElementById('mBill').focus();
+        }));
+        document.querySelectorAll('[data-wa]').forEach(btn => btn.addEventListener('click', () => {
+          const w = all[btn.dataset.wa]; if (w) sendWaFor(w, 0, 'Wallet balance update');
+        }));
       }
+
+      document.querySelectorAll('[data-bill]').forEach(btn => btn.addEventListener('click', () => {
+        document.getElementById('mBill').value = btn.dataset.bill;
+        document.getElementById('mManual').value = '';
+        updatePreview();
+      }));
+      ['mBill', 'mManual', 'mVipBonus'].forEach(id => document.getElementById(id).addEventListener('input', updatePreview));
+      document.querySelectorAll('#tierFilters .chip').forEach(btn => btn.addEventListener('click', () => {
+        activeTier = btn.dataset.tier;
+        document.querySelectorAll('#tierFilters .chip').forEach(c => c.classList.toggle('active', c === btn));
+        render();
+      }));
 
       document.getElementById('unlockBtn').addEventListener('click', () => {
         if (document.getElementById('pinInput').value === getPin()) {
@@ -254,9 +283,7 @@
           document.getElementById('adminApp').classList.remove('hidden');
           document.getElementById('lockBtn').classList.remove('hidden');
           render();
-        } else {
-          toast('Incorrect PIN.');
-        }
+        } else toast('Incorrect PIN.');
       });
       document.getElementById('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('unlockBtn').click(); });
       document.getElementById('lockBtn').addEventListener('click', () => {
@@ -270,75 +297,83 @@
         const phone = document.getElementById('mPhone').value.replace(/\D/g, '').slice(-10);
         const name = document.getElementById('mName').value.trim();
         const bill = Number(document.getElementById('mBill').value) || 0;
-        const manual = Number(document.getElementById('mManual').value) || 0;
         const note = document.getElementById('mNote').value.trim();
-        const vip = document.getElementById('mVipBonus').checked;
-        if (phone.length !== 10) { toast('Enter a valid 10-digit phone number.'); return; }
-        let delta = manual !== 0 ? manual : Math.floor((bill / 100) * 5) * (vip ? 2 : 1);
+        const delta = calcDelta();
+        if (phone.length !== 10) { toast('Enter a valid 10-digit phone.'); return; }
         if (!delta) { toast('Enter a bill amount or manual points.'); return; }
 
         const all = loadAll();
         if (!all[phone]) {
-          all[phone] = { name: name || 'Member ' + phone.slice(-4), phone, code: 'RITU-' + phone.slice(-4), points: 100, referredBy: '', tx: [{ title: 'Welcome Bonus', delta: 100, date: today() }] };
+          all[phone] = { name: name || 'Member ' + phone.slice(-4), phone, code: 'RITU-' + phone.slice(-4), points: 50, referredBy: '', tx: [{ title: 'Welcome Bonus', delta: 50, date: today() }] };
         } else if (name) {
           all[phone].name = name;
         }
         all[phone].points = Math.max(0, (Number(all[phone].points) || 0) + delta);
-        all[phone].tx.unshift({ title: note || (bill > 0 ? `Bill purchase (₹${bill})` : 'Staff adjustment'), delta, date: today() });
+        const txLabel = note || (bill > 0 ? `Bill purchase (₹${bill.toLocaleString('en-IN')})` : 'Staff adjustment');
+        all[phone].tx.unshift({ title: txLabel, delta, date: today() });
         saveAll(all);
+        lastTransfer = { w: all[phone], delta, note: txLabel };
+        document.getElementById('sendLastWaBtn').classList.remove('hidden');
         render();
-        document.getElementById('mBill').value = '';
-        document.getElementById('mManual').value = '';
-        document.getElementById('mNote').value = '';
-        toast(`${delta > 0 ? '+' : ''}${delta} pts applied to ${all[phone].name}!`);
+        toast(`${delta > 0 ? '+' : ''}${delta} pts saved for ${all[phone].name}!`);
+      });
+
+      document.getElementById('sendLastWaBtn').addEventListener('click', () => {
+        if (lastTransfer) sendWaFor(lastTransfer.w, lastTransfer.delta, lastTransfer.note);
       });
 
       document.getElementById('searchBox').addEventListener('input', render);
-
       document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(loadAll(), null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(loadAll(), null, 2)], { type: 'application/json' }));
         a.download = `ritu-rewards-backup-${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
-        toast('Exported wallets JSON.');
+        a.click(); toast('Exported JSON backup.');
       });
-
       document.getElementById('exportCsvBtn').addEventListener('click', () => {
-        const rows = [['Name', 'Phone', 'Referral Code', 'Tier', 'Points']];
+        const rows = [['Name', 'Phone', 'Code', 'Tier', 'Points']];
         Object.values(loadAll()).forEach(w => rows.push([`"${(w.name || '').replace(/"/g, '""')}"`, w.phone, w.code, tierOf(w.points), w.points]));
-        const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8' });
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
+        a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8' }));
         a.download = `ritu-rewards-members-${new Date().toISOString().slice(0, 10)}.csv`;
-        a.click();
-        toast('Exported members CSV.');
+        a.click(); toast('Exported CSV.');
       });
-
       document.getElementById('importJsonInput').addEventListener('change', e => {
         const f = e.target.files[0]; if (!f) return;
         const r = new FileReader();
         r.onload = () => {
           try {
-            const parsed = JSON.parse(r.result);
-            if (parsed && typeof parsed === 'object') {
-              saveAll({ ...loadAll(), ...parsed });
-              render();
-              toast('Imported wallets backup!');
-            }
+            const p = JSON.parse(r.result);
+            if (p && typeof p === 'object') { saveAll({ ...loadAll(), ...p }); render(); toast('Imported wallets!'); }
           } catch { toast('Invalid JSON file.'); }
         };
-        r.readAsText(f);
-        e.target.value = '';
+        r.readAsText(f); e.target.value = '';
       });
-
       document.getElementById('savePinBtn').addEventListener('click', () => {
         const np = (document.getElementById('newPinInput').value || '').trim();
-        if (np.length < 4) { toast('PIN must be at least 4 digits.'); return; }
+        if (np.length < 4) { toast('PIN must be 4+ digits.'); return; }
         localStorage.setItem(PIN_KEY, np);
         document.getElementById('newPinInput').value = '';
-        toast('Staff PIN updated!');
+        toast('PIN updated!');
       });
+
+      // Auto-prefill from Billing App deep link: ?phone=...&name=...&bill=...&billNo=...
+      try {
+        const q = new URLSearchParams(location.search);
+        const ph = (q.get('phone') || '').replace(/\D/g, '').slice(-10);
+        const nm = q.get('name') || '';
+        const bl = q.get('bill') || '';
+        const bNo = q.get('billNo') || '';
+        if (ph || bl) {
+          if (ph) document.getElementById('mPhone').value = ph;
+          if (nm) document.getElementById('mName').value = nm;
+          if (bl) document.getElementById('mBill').value = bl;
+          if (bNo) document.getElementById('mNote').value = 'Bill #' + bNo;
+          const ban = document.getElementById('billImportBanner');
+          ban.textContent = `Pre-filled from Billing App${bNo ? ' · Bill #' + bNo : ''}${nm ? ' · ' + nm : ''}${bl ? ' · ₹' + bl : ''}`;
+          ban.classList.remove('hidden');
+          updatePreview();
+        }
+      } catch {}
     })();
   </script>
 </body>
