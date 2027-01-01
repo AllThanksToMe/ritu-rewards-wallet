@@ -261,6 +261,20 @@
         </div>
       </section>
 
+      <!-- Pending Review Claims Queue -->
+      <section class="card anim-in" style="display:grid; gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <h3>Pending Review Claims (+25 pts)</h3>
+            <p class="muted">Submitted in-app by customers (no WhatsApp needed).</p>
+          </div>
+          <button type="button" id="loadClaimsBtn" class="btn btn-ghost">↻ Load Claims</button>
+        </div>
+        <div id="claimsQueue" style="display:grid;gap:8px;">
+          <div class="muted">Click Load Claims or unlock to view pending Google / Instagram claims.</div>
+        </div>
+      </section>
+
       <!-- Members Table -->
       <section class="card anim-in" style="display:grid; gap:12px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
@@ -379,6 +393,44 @@
         window.open(`https://wa.me/91${w.phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       };
 
+      async function loadClaimsQueue(pin) {
+        const box = document.getElementById('claimsQueue');
+        if (!pin) return;
+        try {
+          const res = await fetch(`${API_BASE}/claims`, { headers: { 'X-Admin-Pin': pin } });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) { box.innerHTML = '<div class="muted">Could not load claims.</div>'; return; }
+          const pending = (data.claims || []).filter(c => c.status === 'pending');
+          if (!pending.length) { box.innerHTML = '<div class="muted">All caught up — no pending review claims.</div>'; return; }
+          box.innerHTML = pending.map(c => `
+            <div style="padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--subtle);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <strong>${c.name}</strong> (+91 ${c.phone}) · <span class="pill">${c.platform}</span>
+                <div class="muted" style="margin-top:3px;">Proof: ${c.proof}</div>
+              </div>
+              <div class="actions">
+                <button type="button" class="btn btn-gold" data-cact="approve" data-cid="${c.id}" style="padding:6px 11px;font-size:11.5px;">Approve +25</button>
+                <button type="button" class="btn btn-ghost" data-cact="reject" data-cid="${c.id}" style="padding:6px 11px;font-size:11.5px;">Reject</button>
+              </div>
+            </div>
+          `).join('');
+          box.querySelectorAll('[data-cact]').forEach(btn => btn.addEventListener('click', async () => {
+            btn.disabled = true;
+            const r = await fetch(`${API_BASE}/claims/resolve`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': pin },
+              body: JSON.stringify({ id: btn.dataset.cid, action: btn.dataset.cact })
+            });
+            if (r.ok) {
+              toast(btn.dataset.cact === 'approve' ? 'Approved! +25 pts credited.' : 'Claim rejected.');
+              loadClaimsQueue(pin);
+              syncFromCloud(pin);
+            } else btn.disabled = false;
+          }));
+        } catch { box.innerHTML = '<div class="muted">Offline — claims unavailable.</div>'; }
+      }
+      document.getElementById('loadClaimsBtn').addEventListener('click', () => loadClaimsQueue(sessionPin || getPin()));
+
       async function syncFromCloud(pin) {
         try {
           const res = await fetch(`${API_BASE}/wallets`, { headers: { 'X-Admin-Pin': pin } });
@@ -488,6 +540,7 @@
           document.getElementById('lockBtn').classList.remove('hidden');
           document.getElementById('syncBtn').classList.remove('hidden');
           render();
+          if (r.ok) loadClaimsQueue(pin);
           toast(r.ok ? `Synced ${r.count} live wallets!` : 'Unlocked (offline local mode)');
         } else toast(r.error || 'Invalid Staff PIN.');
       });

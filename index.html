@@ -350,6 +350,24 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 80; }
 
+    /* In-App Modal */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 95;
+      background: rgba(18, 6, 10, 0.72); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      width: min(420px, 100%); background: var(--card-solid); color: var(--ink);
+      border: 1.5px solid var(--gold); border-radius: 22px; padding: 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45); display: grid; gap: 12px;
+      animation: riseIn 260ms var(--ease) both;
+    }
+    .voucher-code {
+      text-align: center; padding: 14px; border-radius: 14px;
+      background: var(--gold-soft); border: 1.5px dashed var(--gold);
+      font-size: 22px; font-weight: 800; letter-spacing: 0.08em; color: var(--burg);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
@@ -497,7 +515,7 @@
             </div>
             <button type="button" id="copyRefBtn" class="pill-btn">Copy</button>
           </div>
-          <button type="button" id="shareRefBtn" class="btn btn-wa">Share Referral on WhatsApp</button>
+          <button type="button" id="shareRefBtn" class="btn btn-gold">Share / Copy Referral Invite</button>
           <div class="clause-box">
             Only <strong>new customers</strong> can apply a code. Benefit goes to the <strong>referrer only</strong>. No further discount allowed when using referral points.
           </div>
@@ -565,6 +583,34 @@
   </nav>
 
   <div id="toast" class="toast"></div>
+
+  <!-- In-App Voucher Pass Modal (no forced WhatsApp redirect) -->
+  <div id="voucherModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="card-title" style="margin:0;">Voucher Unlocked</div>
+        <button type="button" class="pill-btn" id="closeVoucherBtn">✕</button>
+      </div>
+      <div class="muted" id="vModalTitle">Show this code at Ritu Textiles billing counter.</div>
+      <div class="voucher-code tabular" id="vModalCode">RT-000-XXXX</div>
+      <div class="clause-box">1 pt = ₹1 · Valid until <strong id="vModalExp">31 Dec</strong>. Orders using referral points cannot be combined with any further discount.</div>
+      <button type="button" class="btn btn-gold" id="copyVoucherBtn">Copy Voucher Code</button>
+      <button type="button" class="btn btn-ghost" id="optWaVoucherBtn" style="font-size:12.5px;">Optional: Send copy to WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- In-App Social / Google Review Claim Modal (no forced WhatsApp redirect) -->
+  <div id="reviewModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="card-title" style="margin:0;" id="revModalTitle">Claim +25 pts</div>
+        <button type="button" class="pill-btn" id="closeReviewBtn">✕</button>
+      </div>
+      <p class="muted">Enter your Instagram handle, Google reviewer name, or post link. Staff will verify and credit <strong>+25 pts (₹25)</strong> directly to your wallet.</p>
+      <input type="text" id="revProofInput" class="field" placeholder="e.g. @yourhandle or reviewer name / link" />
+      <button type="button" class="btn btn-gold" id="submitReviewBtn">Submit Claim In-App</button>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -772,9 +818,12 @@
             saveAll(all);
             burstConfetti();
             renderWallet(phone, 'Synced just now');
-            const msg = `Hi Ritu Textiles! I want to redeem my reward voucher:\n• Member: ${all[phone].name} (+91 ${phone})\n• Voucher: ${vCode} (${perk.title}, 1 pt = ₹1)\n• Note: No further discount if referral points are used.`;
-            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-            toast('Voucher ' + vCode + ' unlocked!');
+            document.getElementById('vModalTitle').textContent = `${perk.title} · Show at billing counter`;
+            document.getElementById('vModalCode').textContent = vCode;
+            document.getElementById('vModalExp').textContent = `31 Dec ${new Date().getFullYear()}`;
+            document.getElementById('voucherModal').dataset.waMsg = `Hi Ritu Textiles! My voucher code is ${vCode} (${perk.title}, 1 pt = ₹1). Member: ${all[phone].name} (+91 ${phone}).`;
+            document.getElementById('voucherModal').classList.remove('hidden');
+            toast('Voucher ' + vCode + ' ready in app!');
           });
         });
 
@@ -850,13 +899,49 @@
         } catch { toast('Saved locally!'); }
       });
 
+      document.getElementById('closeVoucherBtn').addEventListener('click', () => document.getElementById('voucherModal').classList.add('hidden'));
+      document.getElementById('copyVoucherBtn').addEventListener('click', () => {
+        const c = document.getElementById('vModalCode').textContent;
+        navigator.clipboard?.writeText(c).catch(() => {});
+        toast('Copied voucher ' + c + '!');
+      });
+      document.getElementById('optWaVoucherBtn').addEventListener('click', () => {
+        const msg = document.getElementById('voucherModal').dataset.waMsg || '';
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      });
+
+      let activeRevPlatform = '';
       document.querySelectorAll('[data-review]').forEach(btn => btn.addEventListener('click', () => {
+        activeRevPlatform = btn.dataset.review;
+        document.getElementById('revModalTitle').textContent = `Claim +25 pts · ${activeRevPlatform}`;
+        document.getElementById('revProofInput').value = '';
+        document.getElementById('reviewModal').classList.remove('hidden');
+      }));
+      document.getElementById('closeReviewBtn').addEventListener('click', () => document.getElementById('reviewModal').classList.add('hidden'));
+      document.getElementById('submitReviewBtn').addEventListener('click', async () => {
         const phone = localStorage.getItem(ACTIVE_KEY) || '';
         const w = loadAll()[phone]; if (!w) return;
-        const platform = btn.dataset.review;
-        const msg = `Hi Ritu Textiles! I left a *${platform}* and would like to claim *+25 reward points (₹25)*.\n• Member: ${w.name} (+91 ${phone})\n• Attaching screenshot / link below!`;
-        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-      }));
+        const proof = document.getElementById('revProofInput').value.trim();
+        if (!proof) { toast('Enter your handle, reviewer name, or link.'); return; }
+        const btn = document.getElementById('submitReviewBtn');
+        btn.disabled = true; btn.textContent = 'Submitting…';
+        try {
+          const res = await fetch(`${API_BASE}/claim-review`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone, name: w.name, platform: activeRevPlatform, proof })
+          });
+          if (res.ok) {
+            document.getElementById('reviewModal').classList.add('hidden');
+            toast('Claim submitted! +25 pts added after verification.');
+          } else {
+            toast('Could not submit right now. Try again.');
+          }
+        } catch {
+          toast('Offline — connect to internet to submit claim.');
+        } finally {
+          btn.disabled = false; btn.textContent = 'Submit Claim In-App';
+        }
+      });
 
       document.getElementById('copyRefBtn').addEventListener('click', () => {
         const code = document.getElementById('wRefCode').textContent;
@@ -864,11 +949,15 @@
         toast('Copied ' + code + '!');
       });
 
-      document.getElementById('shareRefBtn').addEventListener('click', () => {
+      document.getElementById('shareRefBtn').addEventListener('click', async () => {
         const phone = localStorage.getItem(ACTIVE_KEY) || '';
         const w = loadAll()[phone]; if (!w) return;
-        const msg = `Shop pure Jaipur cotton bedsheets & razais at *Ritu Textiles*!\nJoin Ritu Rewards with my referral code *${w.code}* (new customers only):\nhttps://ritutextiles.in/wallet/install/`;
-        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        const shareText = `Shop pure Jaipur cotton bedsheets & razais at Ritu Textiles! Use referral code ${w.code} (new customers only): https://ritutextiles.in/wallet/install/`;
+        if (navigator.share) {
+          try { await navigator.share({ title: 'Ritu Rewards', text: shareText }); return; } catch {}
+        }
+        navigator.clipboard?.writeText(shareText).catch(() => {});
+        toast('Referral invite & code copied!');
       });
 
       document.getElementById('logoutBtn').addEventListener('click', () => {
